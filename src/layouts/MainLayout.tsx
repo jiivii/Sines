@@ -8,7 +8,8 @@ import { aplicarSeo } from '../seo'
 import { getArticulo } from '../content/articulos'
 import { getProblema } from '../content/problemas'
 
-const dot: Record<string, string> = { psicologia: 'bg-amarillo', logopedia: 'bg-azul', fisioterapia: 'bg-verde', nutricion: 'bg-naranja' }
+/** Cada especialidad del menú lleva su color de fondo (pastilla). */
+const pill: Record<string, string> = { psicologia: 'bg-amarillo/40', logopedia: 'bg-azul/40', fisioterapia: 'bg-verde/40', nutricion: 'bg-naranja/40' }
 
 /**
  * Franja del aviso de apertura: tono muy claro del color de cada página
@@ -43,7 +44,7 @@ export default function MainLayout() {
       <header className="z-20 border-b border-line bg-bg md:sticky md:top-0">
         <div className="wrap flex flex-wrap items-center gap-x-4 gap-y-1 py-2.5">
           <Link to="/" className="order-1 flex items-center gap-3" aria-label="Sinestesya, inicio">
-            <span className="w-[92px] rounded-[16px] bg-lino px-2 py-1 sm:w-[128px] sm:rounded-[18px]"><Logo /></span>
+            <span className="w-[64px] rounded-[14px] dark:bg-lino dark:px-1.5 dark:py-1 sm:w-[78px]"><Logo /></span>
             <span className="hidden flex-col border-l border-line pl-3 leading-tight sm:flex">
               <span className="font-serif text-lg text-ink">Salud integral</span>
               <span className="lab mt-1 text-[.58rem] text-soft">Centro multidisciplinar</span>
@@ -59,19 +60,19 @@ export default function MainLayout() {
           <nav aria-label="Principal" className="flex items-center gap-1.5 overflow-x-auto px-5 pr-12 [scrollbar-width:none] xl:px-0 xl:pr-0 [&::-webkit-scrollbar]:hidden">
             {AREAS.map((a) => (
               <NavLink key={a.slug} to={`/${a.slug}`}
-                className={({ isActive }) => `flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 text-[.92rem] font-normal no-underline hover:bg-panel ${isActive ? 'bg-panel' : ''}`}>
-                <i className={`h-2.5 w-2.5 rounded-full ${dot[a.slug]}`} />{a.nombre}
+                className={({ isActive }) => `${pill[a.slug]} whitespace-nowrap rounded-full px-4 py-2 text-[.92rem] font-normal no-underline transition-shadow hover:shadow-[inset_0_0_0_1.5px_currentColor] ${isActive ? 'shadow-[inset_0_0_0_1.5px_currentColor]' : ''}`}>
+                {a.nombre}
               </NavLink>
             ))}
             <NavLink to="/quienes-somos"
-              className={({ isActive }) => `flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 text-[.92rem] font-normal no-underline hover:bg-panel ${isActive ? 'bg-panel' : ''}`}>
-              <i className="h-2.5 w-2.5 rounded-full bg-soft" />Quiénes somos
+              className={({ isActive }) => `whitespace-nowrap rounded-full px-3.5 py-2 text-[.92rem] font-normal no-underline hover:bg-panel ${isActive ? 'shadow-[inset_0_0_0_1.5px_currentColor]' : ''}`}>
+              Quiénes somos
             </NavLink>
           </nav>
           </div>
         </div>
-        <div className="border-t border-line/70">
-          <div className="wrap flex items-center gap-x-4 gap-y-1 overflow-x-auto py-1.5 text-[.82rem] text-soft">
+        <div>
+          <div className="wrap flex items-center gap-x-5 gap-y-1 overflow-x-auto pb-2 pt-0.5 text-[.82rem] text-soft">
             {EXTRAS.map((e) => (
               <NavLink key={e.to} to={e.to}
                 className={({ isActive }) => `whitespace-nowrap no-underline hover:text-ink ${isActive ? 'font-medium text-ink' : ''}`}>
@@ -98,50 +99,51 @@ export default function MainLayout() {
 
       <main><Outlet /></main>
 
-      <footer className="relative mt-24 bg-bosque pb-24 pt-12 text-[#D3D9CF] md:pb-8">
+      <footer className="relative mt-24 bg-[#F3EADF] pb-24 pt-14 text-soft dark:bg-panel md:pb-8">
         <div className="absolute inset-x-0 top-0 flex h-2.5"><span className="flex-1 bg-amarillo" /><span className="flex-1 bg-azul" /><span className="flex-1 bg-verde" /><span className="flex-1 bg-naranja" /></div>
         <div className="wrap grid gap-8 text-[.92rem] md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="lab text-lino">Sinestesya · Salud integral</p>
-            <p className="mt-2 font-serif text-2xl italic text-lino">Cuidado integral, en cada etapa de la vida.</p>
+            <span className="block w-[96px] rounded-[14px] dark:bg-lino dark:p-1.5"><Logo /></span>
+            <p className="lab mt-4 text-ink">Sinestesya · Salud integral</p>
+            <p className="mt-2 font-serif text-2xl italic text-ink">Cuidado integral, en cada etapa de la vida.</p>
             <p className="text-[.85rem]">Centro sanitario en La Puebla de Alfindén para {zonaTexto()} y el este de Zaragoza.</p>
-            <a href={wa} target="_blank" rel="noreferrer" className="mt-3 inline-block text-[#D3D9CF] underline">Escríbenos por WhatsApp</a>
+            <a href={wa} target="_blank" rel="noreferrer" className="mt-3 inline-block text-soft underline">Escríbenos por WhatsApp</a>
           </div>
           <div>
-            <p className="lab mb-2 text-lino">Disciplinas</p>
+            <p className="lab mb-2 text-ink">Disciplinas</p>
             <ul className="m-0 list-none space-y-1 p-0">
               {AREAS.map((a) => (
-                <li key={a.slug}><Link to={`/${a.slug}`} className="no-underline hover:text-lino">{a.nombre}</Link></li>
+                <li key={a.slug}><Link to={`/${a.slug}`} className="no-underline hover:text-ink">{a.nombre}</Link></li>
               ))}
             </ul>
           </div>
           <div>
-            <p className="lab mb-2 text-lino">El centro</p>
+            <p className="lab mb-2 text-ink">El centro</p>
             <ul className="m-0 list-none space-y-1 p-0">
-              <li><Link to="/quienes-somos" className="no-underline hover:text-lino">Quiénes somos</Link></li>
+              <li><Link to="/quienes-somos" className="no-underline hover:text-ink">Quiénes somos</Link></li>
               {EXTRAS.map((e) => (
-                <li key={e.to}><Link to={e.to} className="no-underline hover:text-lino">{e.label}</Link></li>
+                <li key={e.to}><Link to={e.to} className="no-underline hover:text-ink">{e.label}</Link></li>
               ))}
             </ul>
           </div>
           <div>
-            <p className="lab mb-2 text-lino">Contacto</p>
-            <p className="mb-1"><a href={`tel:+34${CONTACTO.telefono.replace(/\s/g, '')}`} className="no-underline hover:text-lino">{CONTACTO.telefono}</a></p>
-            <p className="mb-1"><a href={`mailto:${CONTACTO.email}`} className="no-underline hover:text-lino">{CONTACTO.email}</a></p>
+            <p className="lab mb-2 text-ink">Contacto</p>
+            <p className="mb-1"><a href={`tel:+34${CONTACTO.telefono.replace(/\s/g, '')}`} className="no-underline hover:text-ink">{CONTACTO.telefono}</a></p>
+            <p className="mb-1"><a href={`mailto:${CONTACTO.email}`} className="no-underline hover:text-ink">{CONTACTO.email}</a></p>
             <p className="mb-1 whitespace-pre-line">{CONTACTO.direccion}</p>
-            <p className="mb-1"><a href={CONTACTO.mapa} target="_blank" rel="noreferrer" className="underline hover:text-lino">Cómo llegar</a></p>
+            <p className="mb-1"><a href={CONTACTO.mapa} target="_blank" rel="noreferrer" className="underline hover:text-ink">Cómo llegar</a></p>
             <p className="mb-1 first-letter:uppercase">{CONTACTO.horario}</p>
             <p className="mb-0">{CONTACTO.web}</p>
           </div>
         </div>
-        <div className="wrap mt-8 flex flex-col gap-3 border-t border-white/10 pt-4 text-[.78rem] text-[#AEB9B0] md:flex-row md:items-start md:justify-between">
+        <div className="wrap mt-8 flex flex-col gap-3 border-t border-line pt-4 text-[.78rem] text-soft md:flex-row md:items-start md:justify-between">
           <p className="mb-0">
             {[EMPRESA.razonSocial, EMPRESA.cif && `CIF ${EMPRESA.cif}`, EMPRESA.domicilioSocial, 'Centro multidisciplinar sanitario'].filter(Boolean).join(' · ')}
           </p>
           <nav aria-label="Información legal" className="flex flex-wrap gap-x-4 gap-y-1">
-            <Link to="/aviso-legal" className="text-[#D3D9CF] hover:text-lino">Aviso legal</Link>
-            <Link to="/privacidad" className="text-[#D3D9CF] hover:text-lino">Privacidad</Link>
-            <Link to="/cookies" className="text-[#D3D9CF] hover:text-lino">Cookies</Link>
+            <Link to="/aviso-legal" className="text-soft hover:text-ink">Aviso legal</Link>
+            <Link to="/privacidad" className="text-soft hover:text-ink">Privacidad</Link>
+            <Link to="/cookies" className="text-soft hover:text-ink">Cookies</Link>
           </nav>
         </div>
       </footer>
