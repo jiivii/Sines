@@ -10,8 +10,8 @@ export default function Tarifas() {
 
   return (
     <div className="wrap">
-      <section className="mt-10 rounded-[40px] bg-ocre/30 p-[clamp(28px,6vw,64px)]">
-        <span className="lab">Tarifas {TARIFARIO_ANIO}</span>
+      <section className="pastel forma-a mt-6 bg-[#F6E8C4] p-[clamp(28px,6vw,60px)] text-tinta">
+        <span className="lab text-[#7A5C17]">Tarifas {TARIFARIO_ANIO}</span>
         <h1 className="mb-3 mt-3">Tarifas claras, sin sorpresas.</h1>
         <p className="max-w-[62ch] text-[1.15rem]">
           Consulta aquí los precios de las sesiones y bonos de psicología, fisioterapia, logopedia y nutrición.
@@ -27,12 +27,12 @@ export default function Tarifas() {
             Llamar al {CONTACTO.telefono}
           </a>
         </div>
-        <p className="mb-0 mt-4 text-[.85rem] text-soft">Precios vigentes desde {TARIFARIO_VIGENCIA}, fecha de apertura del centro.</p>
+        <p className="mb-0 mt-4 text-[.85rem] text-[#5B655D]">Precios vigentes desde {TARIFARIO_VIGENCIA}, fecha de apertura del centro.</p>
       </section>
 
       <div className="mt-14 grid gap-5 md:grid-cols-2">
         {BLOQUES.map((b) => (
-          <section key={b.slug} id={b.slug} className={`${b.soft} scroll-mt-48 rounded-[28px] p-6 md:p-8`}>
+          <section key={b.slug} id={b.slug} className={`${b.soft} scroll-mt-48 rounded-[40px] p-6 md:p-9`}>
             <div className="flex items-start justify-between gap-3">
               <div>
                 <span className="lab">{b.dimension}</span>
@@ -76,24 +76,24 @@ export default function Tarifas() {
         ))}
       </div>
 
-      <section className="mt-16 rounded-[32px] bg-bosque p-[clamp(28px,5vw,56px)] text-[#F3EEE5]">
+      <section className="forma-b mt-16 bg-panel p-[clamp(28px,5vw,56px)]">
         <div className="grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-center">
           <div>
-            <span className="lab text-ocre">¿Hablamos?</span>
-            <h2 className="mt-2 text-lino">Te ayudamos a elegir el servicio que necesitas.</h2>
-            <p className="text-[#D3D9CF]">
+            <span className="lab text-[#7A5C17] dark:text-amarillo">¿Hablamos?</span>
+            <h2 className="mt-2">Te ayudamos a elegir el servicio que necesitas.</h2>
+            <p className="text-soft">
               Si tienes dudas sobre qué profesional o qué modalidad encaja mejor contigo, llámanos o escríbenos
               y te orientamos.
             </p>
           </div>
           <div className="flex flex-col items-start gap-3 md:items-end">
-            <a href={`tel:+34${CONTACTO.telefono.replace(/\s/g, '')}`} className="font-serif text-3xl text-lino no-underline">
+            <a href={`tel:+34${CONTACTO.telefono.replace(/\s/g, '')}`} className="font-serif text-[2.2rem] no-underline">
               {CONTACTO.telefono}
             </a>
-            <a href={wa} target="_blank" rel="noreferrer" className="btn !bg-lino !text-bosque">
+            <a href={wa} target="_blank" rel="noreferrer" className="btn">
               Escríbenos por WhatsApp
             </a>
-            <span className="text-[.9rem] text-[#AEB9B0]">{CONTACTO.web}</span>
+            <span className="text-[.9rem] text-soft">{CONTACTO.web}</span>
           </div>
         </div>
       </section>

@@ -105,7 +105,7 @@ export default function Reservar() {
 
   if (!SITE.reservasAbiertas || estado === 'cerrado') return (
     <div className="wrap mt-14">
-      <div className="mx-auto max-w-[720px] rounded-[28px] bg-ocre/25 p-8 text-center">
+      <div className="mx-auto max-w-[720px] forma-a bg-amarillo/40 p-8 text-center">
         <span className="lab">{SITE.apertura ? `Abrimos en ${SITE.apertura}` : 'Pedir cita'}</span>
         <h1 className="my-3 text-[clamp(2rem,5vw,3rem)]">Pide cita por teléfono o WhatsApp</h1>
         <p className="mx-auto text-soft">{SITE.apertura ? `El centro abre en ${SITE.apertura}. ` : ''}De momento no recogemos citas en la web. Para pedir información o resolver cualquier duda, llámanos o escríbenos por WhatsApp.</p>
@@ -120,7 +120,7 @@ export default function Reservar() {
   )
 
   if (done) return (
-    <div className="wrap mt-14"><div className="max-w-[720px] rounded-[28px] bg-amarillo/25 p-8">
+    <div className="wrap mt-14"><div className="max-w-[720px] forma-a bg-amarillo/40 p-8">
       <span className="lab">Solicitud recibida</span>
       <h1 className="my-3 text-[clamp(2rem,5vw,3rem)]">Gracias, {d.nombre.split(' ')[0]}.</h1>
       <p>Hemos recibido tu solicitud. El equipo te confirmará el hueco por teléfono o email en un plazo de 48 horas laborables.</p>
@@ -135,8 +135,8 @@ export default function Reservar() {
       <h1 className="mb-1.5 mt-2 text-[clamp(2.2rem,5vw,3.4rem)]">Reserva tu cita</h1>
       <p className="text-soft">Cinco pasos, sin cuenta ni llamadas.{catalogo?.firstDay && <> Citas a partir del {fmtFechaLarga(catalogo.firstDay)}.</>}</p>
       <div className="mt-6 grid items-start gap-4 md:grid-cols-[1.5fr_1fr]">
-        <div className="tile">
-          <div className="mb-5 flex gap-2" aria-hidden="true">{[1, 2, 3, 4, 5].map((i) => <i key={i} className={`h-[5px] flex-1 rounded-full ${i <= step ? 'bg-hoja' : 'bg-line'}`} />)}</div>
+        <div className="tile !rounded-[40px]">
+          <div className="mb-5 flex gap-2" aria-hidden="true">{[1, 2, 3, 4, 5].map((i) => <i key={i} className={`h-[5px] flex-1 rounded-full ${i <= step ? 'bg-verde' : 'bg-line'}`} />)}</div>
 
           {step === 1 && <><h2>¿Para quién es la cita?</h2><div className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
             {chip(paciente === 'adulto', () => { if (paciente !== 'adulto') setServicioId(undefined); setPaciente('adulto'); setStep(2) }, <>Adulto<small className="block">A partir de 18 años</small></>)}

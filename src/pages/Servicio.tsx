@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import AreaCard from '../components/AreaCard'
-import { AREAS, CONTACTO, ZONA, getArea } from '../services/areas'
+import { AREAS, CONTACTO, ZONA, getArea, PASTEL, TINTA, FUERTE } from '../services/areas'
 import { SITE } from '../config'
 import { useWhatsApp } from '../hooks/useWhatsApp'
 import { getTarifas } from '../services/tarifas'
@@ -25,13 +25,14 @@ export default function Servicio() {
 
   return (
     <div style={{ '--dot': area.hex } as React.CSSProperties}>
-      <div className={`${area.bg} rounded-b-[56px] py-[clamp(40px,8vw,84px)] text-tinta`}>
-        <div className="wrap grid items-center gap-6 md:grid-cols-[1.4fr_1fr]">
+      <div className="wrap mt-6">
+      <div className={`${PASTEL[area.slug]} pastel forma-a p-[clamp(28px,5vw,60px)] text-tinta`}>
+        <div className="grid items-center gap-6 md:grid-cols-[1.4fr_1fr]">
           <div>
-            <span className="lab">{area.dimension} · {area.nombre}</span>
+            <span className={`lab ${TINTA[area.slug]}`}>{area.dimension} · {area.sub}</span>
             <h1 className="mb-4 mt-3.5">{area.nombre}{' '}<span className="mt-2 block text-[.42em] font-light italic leading-tight">en La Puebla de Alfindén</span></h1>
             <p className="text-[1.15rem]">{area.intro}</p>
-            <p className="mt-1 font-serif text-[1.35rem] font-light italic">{area.claim}</p>
+            <p className={`mt-1 font-serif text-[1.35rem] italic ${TINTA[area.slug]}`}>{area.claim}</p>
             {SITE.reservasAbiertas ? (
               <Link to={`/reservar?area=${area.slug}`} className="btn mt-3">Reservar en {area.nombre}</Link>
             ) : (
@@ -40,8 +41,9 @@ export default function Servicio() {
             {primera && <p className="mb-0 mt-4 text-[.95rem]"><span className="font-medium">{primera.servicio}:</span> {primera.precio} · {primera.detalle}</p>}
             <p className="mb-0 mt-3 text-[.85rem]">Atención presencial en La Puebla de Alfindén, cerca de {ZONA.municipios.slice(0, 2).join(' y ')}, y online. Las áreas concretas se definen en la primera valoración.</p>
           </div>
-          <svg viewBox="0 0 100 100" aria-hidden="true" className="max-w-[150px] justify-self-center opacity-55 md:max-w-[300px]"><path fill="#F8F3ED" d={area.blob} /></svg>
+          <svg viewBox="0 0 100 100" aria-hidden="true" className="max-w-[150px] justify-self-center md:max-w-[300px]"><path fill={FUERTE[area.slug]} d={area.blob} /></svg>
         </div>
+      </div>
       </div>
 
       <div className="wrap">
@@ -58,7 +60,7 @@ export default function Servicio() {
           <h2 className="mt-2">Así trabajamos en {area.nombre}</h2>
           <div className="steps">
             {area.pasos.map((p, i) => (
-              <div key={p.titulo} className="border-t-2 border-current pt-3.5">
+              <div key={p.titulo} className={`${area.soft} rounded-[32px] p-7`}>
                 <span className="block font-serif text-[2.6rem] font-light italic leading-none">{i + 1}</span>
                 <h3>{p.titulo}</h3>
                 <p>{p.descripcion}</p>
@@ -73,7 +75,7 @@ export default function Servicio() {
             <h2 className="mt-2">Lo que tratamos en {area.nombre.toLowerCase()}</h2>
             <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
               {PROBLEMAS.filter((x) => x.area === area.slug || x.otras.includes(area.slug)).map((x) => (
-                <Link key={x.slug} to={`/${x.slug}`} className={`${area.soft} flex flex-col rounded-[24px] p-6 no-underline transition-transform hover:-translate-y-1`}>
+                <Link key={x.slug} to={`/${x.slug}`} className={`${area.soft} flex flex-col rounded-[28px] p-6 no-underline transition-transform hover:-translate-y-1`}>
                   <span className="font-serif text-[1.45rem] leading-snug">{x.titulo}</span>
                   <span className="mt-auto pt-3 text-[.9rem] font-medium">Saber más →</span>
                 </Link>
@@ -117,8 +119,8 @@ export default function Servicio() {
 
         <FaqList items={faqServicio(area.slug)} titulo={`Preguntas frecuentes sobre ${area.nombre.toLowerCase()}`} className="mt-20" />
 
-        <section className={`${area.soft} mt-20 rounded-[28px] p-8 text-center`}>
-          <p className="mx-auto mb-3 max-w-[34ch] font-serif text-3xl font-light italic">{area.ctaTitulo}</p>
+        <section className={`${area.soft} forma-b mt-20 p-[clamp(28px,5vw,52px)] text-center`}>
+          <p className="mx-auto mb-3 max-w-[34ch] font-serif text-3xl">{area.ctaTitulo}</p>
           <p className="mx-auto mb-5 max-w-[52ch] text-soft">{area.ctaTexto}</p>
           {SITE.reservasAbiertas ? (
             <Link to={`/reservar?area=${area.slug}`} className="btn">Reservar cita</Link>

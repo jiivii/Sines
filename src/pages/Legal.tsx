@@ -10,7 +10,7 @@ const centro = CONTACTO.direccion.replace('\n', ', ')
 function LegalLayout({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
     <div className="wrap mt-14">
-      <article className="mx-auto max-w-[760px] [&_h2]:mt-10 [&_h2]:text-[clamp(1.5rem,3vw,2rem)] [&_li]:mb-1.5 [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-5">
+      <article className="mx-auto max-w-[820px] rounded-[40px] bg-panel p-[clamp(24px,5vw,48px)] [&_h2]:mt-10 [&_h2]:text-[clamp(1.5rem,3vw,2rem)] [&_li]:mb-1.5 [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-5">
         <span className="lab">Información legal</span>
         <h1 className="mb-2 mt-2 text-[clamp(2.2rem,5vw,3.2rem)]">{titulo}</h1>
         <p className="text-[.9rem] text-soft">Última actualización: {EMPRESA.revisionLegal}</p>
