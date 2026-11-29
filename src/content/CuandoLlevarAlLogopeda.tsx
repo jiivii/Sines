@@ -44,7 +44,7 @@ export default function CuandoLlevarAlLogopeda() {
       <p className="text-soft">Las edades son orientativas: hay un margen normal de unos meses arriba o abajo.</p>
       <ol className="m-0 mt-5 list-none space-y-3 p-0">
         {HITOS.map((h) => (
-          <li key={h.edad} className="rounded-[22px] bg-azul/20 p-5">
+          <li key={h.edad} className="rounded-[24px] bg-azul/40 p-5">
             <span className="block font-serif text-[1.35rem]">{h.edad}</span>
             <span className="mt-1 block">{h.texto}</span>
           </li>
