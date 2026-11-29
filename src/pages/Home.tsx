@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import AreaCard from '../components/AreaCard'
 import Wave from '../components/Wave'
+import FormasPortada from '../components/FormasPortada'
 import { AREAS, CONTACTO, ZONA, listaY, zonaTexto } from '../services/areas'
 import { SITE, whatsappLink } from '../config'
 import { useWhatsApp } from '../hooks/useWhatsApp'
@@ -8,8 +9,8 @@ import FaqList from '../components/Faq'
 import { FAQ_INICIO } from '../services/faq'
 
 const EXTRAS = [
-  { to: '/online', label: 'Atención online', texto: 'Sesiones desde casa para que la distancia o el horario no sean un obstáculo.' },
-  { to: '/programas', label: 'Colegios y empresas', texto: 'Charlas, talleres y programas de salud a medida para tu centro o empresa.' },
+  { to: '/online', color: 'bg-azul/40', label: 'Atención online', texto: 'Sesiones desde casa para que la distancia o el horario no sean un obstáculo.' },
+  { to: '/programas', color: 'bg-amarillo/40', label: 'Colegios y empresas', texto: 'Charlas, talleres y programas de salud a medida para tu centro o empresa.' },
 ]
 
 const EMPEZAR = [
@@ -25,26 +26,20 @@ export default function Home() {
   const wa = useWhatsApp()
   return (
     <div className="wrap">
-      <section className="mt-5 grid items-center gap-10 rounded-[40px] bg-bosque p-[clamp(28px,5vw,56px)] text-[#F3EEE5] lg:grid-cols-[1.5fr_1fr]">
-        <div>
-        <span className="lab mb-4 block text-ocre">Sinestesya · Centro sanitario en La Puebla de Alfindén</span>
-        <h1 className="max-w-[20ch] text-[clamp(2.1rem,5vw,3.6rem)]">Psicología, logopedia, fisioterapia y nutrición en La Puebla de Alfindén</h1>
-        <p className="mt-4 font-serif text-[clamp(1.3rem,2.4vw,1.7rem)] font-light italic text-lino">Cuidado integral, en cada etapa de la vida.</p>
-        <p className="text-[#D3D9CF]">Un mismo equipo para niños, adultos y mayores. Cuéntanos qué te pasa y te orientamos sobre por dónde empezar.</p>
+      <section className="pastel forma-a mt-6 grid items-center gap-10 bg-rosa p-[clamp(28px,5vw,60px)] text-tinta lg:grid-cols-[1.25fr_1fr]">
+        <div className="sy-subir">
+        <span className="lab mb-4 block text-[#7A4B3E]">Sinestesya · Centro sanitario en La Puebla de Alfindén</span>
+        <h1 className="max-w-[20ch] text-[clamp(2rem,4.4vw,3.2rem)]">Psicología, logopedia, fisioterapia y nutrición en La Puebla de Alfindén</h1>
+        <p className="mt-4 font-serif text-[clamp(1.25rem,2.2vw,1.55rem)] italic text-[#7A4B3E]">Cuidado integral, en cada etapa de la vida.</p>
+        <p className="text-[1.05rem] text-[#4A3F3A]">Un mismo equipo para niños, adultos y mayores. Cuéntanos qué te pasa y te orientamos sobre por dónde empezar.</p>
         <div className="mt-3 flex flex-wrap gap-3">
-          {SITE.reservasAbiertas && <Link to="/reservar" className="btn !bg-lino !text-bosque">Reservar cita</Link>}
-          <a href={`tel:+34${CONTACTO.telefono.replace(/\s/g, '')}`} className={`btn ${SITE.reservasAbiertas ? 'btn-alt' : '!bg-lino !text-bosque'}`}>Llamar al {CONTACTO.telefono}</a>
+          {SITE.reservasAbiertas && <Link to="/reservar" className="btn">Reservar cita</Link>}
+          <a href={`tel:+34${CONTACTO.telefono.replace(/\s/g, '')}`} className={`btn ${SITE.reservasAbiertas ? 'btn-claro' : ''}`}>Llamar al {CONTACTO.telefono}</a>
           <a href={wa} target="_blank" rel="noreferrer" className="btn btn-alt">Escribir por WhatsApp</a>
         </div>
-        <p className="mb-0 mt-6 text-[.9rem] text-[#AEB9B0]">Presencial y online · {CONTACTO.horario.charAt(0).toUpperCase() + CONTACTO.horario.slice(1)} · {CONTACTO.direccion.split('\n')[0]}</p>
+        <p className="mb-0 mt-6 text-[.9rem] text-[#6A5750]">Presencial y online · {CONTACTO.horario.charAt(0).toUpperCase() + CONTACTO.horario.slice(1)} · {CONTACTO.direccion.split('\n')[0]}</p>
         </div>
-        <div aria-hidden="true" className="hidden grid-cols-2 gap-3 lg:grid">
-          {AREAS.map((a, i) => (
-            <div key={a.slug} className={`${a.bg} flex aspect-square items-end p-5 text-tinta ${['rounded-[48px_48px_12px_48px]', 'rounded-[48px_48px_48px_12px]', 'rounded-[48px_12px_48px_48px]', 'rounded-[12px_48px_48px_48px]'][i]}`}>
-              <span className="lab text-[.7rem]">{a.dimension}</span>
-            </div>
-          ))}
-        </div>
+        <FormasPortada />
       </section>
 
       <section id="por-donde-empiezo" className="mt-16">
@@ -53,14 +48,14 @@ export default function Home() {
         <p className="text-soft">Elige la situación que más se parezca a la tuya. Si no lo tienes claro, escríbenos y te ayudamos a decidir.</p>
         <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {EMPEZAR.map((e) => (
-            <Link key={e.to} to={e.to} className="group flex flex-col rounded-[26px] border border-line bg-panel p-6 no-underline transition-transform hover:-translate-y-1">
+            <Link key={e.to} to={e.to} className="group flex flex-col rounded-[28px] bg-panel p-6 no-underline transition-transform hover:-translate-y-1">
               <span className="text-[.82rem] text-soft">Si…</span>
               <span className="mt-1 font-serif text-[1.4rem] leading-snug">{e.si}</span>
               <span className="mt-auto flex items-center gap-2 pt-4 text-[.92rem] font-medium"><i className={`h-2.5 w-2.5 rounded-full ${e.color}`} />{e.destino} →</span>
             </Link>
           ))}
-          <a href={ORIENTAME} target="_blank" rel="noreferrer" className="flex flex-col rounded-[26px] bg-hoja p-6 text-lino no-underline transition-transform hover:-translate-y-1">
-            <span className="text-[.82rem] text-lino">Si…</span>
+          <a href={ORIENTAME} target="_blank" rel="noreferrer" className="flex flex-col rounded-[28px] bg-tinta p-6 text-crema no-underline transition-transform hover:-translate-y-1">
+            <span className="text-[.82rem] text-crema">Si…</span>
             <span className="mt-1 font-serif text-[1.4rem] leading-snug">No lo tengo claro</span>
             <span className="mt-auto pt-4 text-[.92rem] font-medium">Escríbenos por WhatsApp y te orientamos →</span>
           </a>
@@ -76,13 +71,13 @@ export default function Home() {
       </section>
 
       <section className="mt-20 grid gap-4 md:grid-cols-2">
-        <div className="rounded-[28px] bg-amarillo/25 p-8"><span className="lab">Adultos</span><h2 className="mt-2">Cada momento vital</h2><p>Ansiedad, estrés y depresión, duelo, autoestima, gestión emocional, relaciones y procesos vitales. También fisioterapia neurológica, nutrición deportiva y control de patologías.</p></div>
-        <div className="rounded-[28px] bg-azul/25 p-8"><span className="lab">Infancia y adolescencia</span><h2 className="mt-2">0 – 18 años</h2><p>Dificultades emocionales y de conducta, lenguaje y habla, lectoescritura y dislexia, fisioterapia pediátrica, alimentación infantil y orientación a familias.</p></div>
+        <div className="rounded-[32px] bg-panel p-8"><span className="lab text-[#8A6A1F] dark:text-amarillo">Adultos</span><h2 className="mt-2">Cada momento vital</h2><p>Ansiedad, estrés y depresión, duelo, autoestima, gestión emocional, relaciones y procesos vitales. También fisioterapia neurológica, nutrición deportiva y control de patologías.</p></div>
+        <div className="rounded-[32px] bg-panel p-8"><span className="lab text-[#3F6A7E] dark:text-azul">Infancia y adolescencia</span><h2 className="mt-2">0 – 18 años</h2><p>Dificultades emocionales y de conducta, lenguaje y habla, lectoescritura y dislexia, fisioterapia pediátrica, alimentación infantil y orientación a familias.</p></div>
       </section>
 
       <section className="mt-4 grid gap-4 md:grid-cols-2">
-        <div className="rounded-[28px] bg-verde/25 p-8"><span className="lab">Tercera edad</span><h2 className="mt-2">Autonomía y bienestar</h2><p>Acompañamiento emocional, estimulación cognitiva, movilidad y equilibrio, prevención de caídas y alimentación adaptada.</p></div>
-        <div className="rounded-[28px] bg-naranja/25 p-8"><span className="lab">Estimulación temprana</span><h2 className="mt-2">Bebés y primeros años</h2><p>Fisioterapia pediátrica y logopedia para estimular el desarrollo motor y del lenguaje de tu bebé o niño pequeño, con pautas para casa.</p></div>
+        <div className="rounded-[32px] bg-panel p-8"><span className="lab text-[#4D7254] dark:text-verde">Tercera edad</span><h2 className="mt-2">Autonomía y bienestar</h2><p>Acompañamiento emocional, estimulación cognitiva, movilidad y equilibrio, prevención de caídas y alimentación adaptada.</p></div>
+        <div className="rounded-[32px] bg-panel p-8"><span className="lab text-[#9A513D] dark:text-naranja">Estimulación temprana</span><h2 className="mt-2">Bebés y primeros años</h2><p>Fisioterapia pediátrica y logopedia para estimular el desarrollo motor y del lenguaje de tu bebé o niño pequeño, con pautas para casa.</p></div>
       </section>
 
       <section className="mt-20">
@@ -91,9 +86,9 @@ export default function Home() {
         <p className="text-soft">Además de la consulta en el centro, llevamos nuestro acompañamiento a casa, a los colegios y a las empresas.</p>
         <div className="mt-6 grid gap-3.5 md:grid-cols-2">
           {EXTRAS.map((e) => (
-            <Link key={e.to} to={e.to} className="rounded-[26px] bg-panel p-6 no-underline transition-transform hover:-translate-y-1">
+            <Link key={e.to} to={e.to} className={`${e.color} rounded-[32px] p-7 no-underline transition-transform hover:-translate-y-1`}>
               <h3 className="font-serif text-2xl">{e.label}</h3>
-              <p className="mb-0 mt-2 text-[.92rem] text-soft">{e.texto}</p>
+              <p className="mb-0 mt-2 text-[.95rem]">{e.texto}</p>
               <span className="mt-4 inline-block text-[.9rem] font-medium">Conocer más →</span>
             </Link>
           ))}
@@ -102,23 +97,23 @@ export default function Home() {
 
       <FaqList items={FAQ_INICIO} className="mt-20" />
 
-      <section id="contacto" className="mt-20 rounded-[32px] bg-bosque p-[clamp(28px,5vw,56px)] text-[#F3EEE5]">
+      <section id="contacto" className="forma-b mt-20 bg-panel p-[clamp(28px,5vw,56px)]">
         <div className="grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-center">
           <div>
-            <span className="lab text-ocre">Contacto</span>
-            <h2 className="mt-2 text-lino">Te esperamos en La Puebla de Alfindén</h2>
-            <p className="mb-2 text-[#D3D9CF]">Elige cómo empezar: el resto del equipo se une cuando lo necesites.</p>
-            <p className="mb-2 text-[.92rem] text-[#D3D9CF]">Cerca de ti: atendemos a La Puebla de Alfindén, {zonaTexto()}, y a los barrios de {listaY(ZONA.zaragoza)} (Zaragoza).</p>
-            <ul className="m-0 mt-4 list-none space-y-1.5 p-0 text-[#D3D9CF]">
-              <li>{CONTACTO.direccion.replace('\n', ' · ')} · <a href={CONTACTO.mapa} target="_blank" rel="noreferrer" className="text-lino underline">Cómo llegar</a></li>
+            <span className="lab text-[#9A513D] dark:text-naranja">Contacto</span>
+            <h2 className="mt-2">Te esperamos en La Puebla de Alfindén</h2>
+            <p className="mb-2 text-soft">Elige cómo empezar: el resto del equipo se une cuando lo necesites.</p>
+            <p className="mb-2 text-[.92rem] text-soft">Cerca de ti: atendemos a La Puebla de Alfindén, {zonaTexto()}, y a los barrios de {listaY(ZONA.zaragoza)} (Zaragoza).</p>
+            <ul className="m-0 mt-4 list-none space-y-1.5 p-0 text-soft">
+              <li>{CONTACTO.direccion.replace('\n', ' · ')} · <a href={CONTACTO.mapa} target="_blank" rel="noreferrer" className="underline">Cómo llegar</a></li>
               <li className="first-letter:uppercase">{CONTACTO.horario} · presencial y online</li>
-              <li><a href={`mailto:${CONTACTO.email}`} className="text-lino underline">{CONTACTO.email}</a></li>
+              <li><a href={`mailto:${CONTACTO.email}`} className="underline">{CONTACTO.email}</a></li>
             </ul>
           </div>
           <div className="flex flex-col items-start gap-3 md:items-end">
-            <a href={`tel:+34${CONTACTO.telefono.replace(/\s/g, '')}`} className="font-serif text-3xl text-lino no-underline">{CONTACTO.telefono}</a>
-            {SITE.reservasAbiertas && <Link to="/reservar" className="btn !bg-lino !text-bosque">Reservar cita</Link>}
-            <a href={wa} target="_blank" rel="noreferrer" className={SITE.reservasAbiertas ? 'btn btn-alt' : 'btn !bg-lino !text-bosque'}>Escríbenos por WhatsApp</a>
+            <a href={`tel:+34${CONTACTO.telefono.replace(/\s/g, '')}`} className="font-serif text-[2.2rem] no-underline">{CONTACTO.telefono}</a>
+            {SITE.reservasAbiertas && <Link to="/reservar" className="btn">Reservar cita</Link>}
+            <a href={wa} target="_blank" rel="noreferrer" className={SITE.reservasAbiertas ? 'btn btn-alt' : 'btn'}>Escríbenos por WhatsApp</a>
           </div>
         </div>
       </section>

@@ -3,7 +3,7 @@ import FaqList from '../components/Faq'
 import { getProblema, PROBLEMAS } from '../content/problemas'
 import { SITE } from '../config'
 import { useWhatsApp } from '../hooks/useWhatsApp'
-import { CONTACTO, getArea, listaY } from '../services/areas'
+import { CONTACTO, getArea, listaY, PASTEL } from '../services/areas'
 import { getTarifas } from '../services/tarifas'
 import NotFound from './NotFound'
 
@@ -21,8 +21,8 @@ export default function ProblemaPage() {
 
   return (
     <div>
-      <div className={`${area.bg} rounded-b-[56px] py-[clamp(40px,8vw,84px)] text-tinta`}>
-        <div className="wrap">
+      <div className="wrap mt-6">
+        <div className={`${PASTEL[area.slug]} pastel forma-a p-[clamp(28px,5vw,60px)] text-tinta`}>
           <nav aria-label="Ruta" className="text-[.85rem]">
             {areas.map((a, i) => <span key={a.slug}>{i > 0 && ' · '}<Link to={`/${a.slug}`} className="text-tinta">{a.nombre}</Link></span>)}
           </nav>
@@ -43,7 +43,7 @@ export default function ProblemaPage() {
           <h2 className="mt-2">Es para ti si…</h2>
           <ul className="mt-5 grid list-none gap-3 p-0 md:grid-cols-2">
             {p.paraTi.map((x) => (
-              <li key={x} className={`${area.soft} rounded-[22px] p-5`}>{x}</li>
+              <li key={x} className={`${area.soft} rounded-[24px] p-5`}>{x}</li>
             ))}
           </ul>
         </section>
@@ -59,7 +59,7 @@ export default function ProblemaPage() {
           <h2 className="mt-2">Cómo trabajamos</h2>
           <div className="steps">
             {p.como.map((c, i) => (
-              <div key={c.titulo} className="border-t-2 border-current pt-3.5">
+              <div key={c.titulo} className={`${area.soft} rounded-[32px] p-7`}>
                 <span className="block font-serif text-[2.6rem] font-light italic leading-none">{i + 1}</span>
                 <h3>{c.titulo}</h3>
                 <p>{c.texto}</p>
@@ -91,7 +91,7 @@ export default function ProblemaPage() {
 
         <FaqList items={p.faq} titulo={`Preguntas frecuentes sobre ${p.nombre}`} className="mt-20" />
 
-        <section className={`${area.soft} mt-20 rounded-[28px] p-8 text-center`}>
+        <section className={`${area.soft} forma-b mt-20 p-[clamp(28px,5vw,52px)] text-center`}>
           <p className="mx-auto mb-3 max-w-[34ch] font-serif text-3xl font-light italic">¿Tienes dudas sobre tu caso?</p>
           <p className="mx-auto mb-5 max-w-[52ch] text-soft">Cuéntanos qué te pasa y te orientamos sin compromiso.</p>
           <div className="flex flex-wrap justify-center gap-3">

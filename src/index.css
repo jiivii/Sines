@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { --bg:#F8F3ED; --panel:#FFFDF9; --ink:#3E4A41; --soft:#56625A; --line:#E2DACD; }
+:root { --bg:#FFF9F2; --panel:#FFFFFF; --ink:#2F3A33; --soft:#56625A; --line:#EFE4D6; }
 @media (prefers-color-scheme: dark) {
   :root { --bg:#222B25; --panel:#2B352E; --ink:#EEE8DD; --soft:#CAD2CB; --line:#3C493F; }
 }
@@ -10,22 +10,46 @@
 @layer base {
   html { scroll-behavior: smooth; }
   body { @apply bg-bg font-sans font-light text-ink antialiased; line-height: 1.65; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
-  h1, h2, h3 { @apply font-serif font-normal; line-height: 1.08; }
-  h1 { @apply text-[clamp(2.4rem,6vw,4.4rem)]; }
-  h2 { @apply mb-2 text-[clamp(1.9rem,4vw,2.8rem)]; }
-  h3 { @apply text-2xl; }
+  h1, h2, h3 { @apply font-serif font-normal; line-height: 1.1; }
+  h1 { @apply text-[clamp(2.1rem,5vw,3.4rem)]; }
+  h2 { @apply mb-2 text-[clamp(1.7rem,3.6vw,2.6rem)]; }
+  h3 { @apply text-[1.4rem]; }
   p { @apply mb-4 max-w-[62ch]; }
   :focus-visible { @apply outline outline-2 outline-offset-2 outline-hoja; }
 }
 @layer components {
-  .wrap { @apply mx-auto max-w-[1120px] px-5; }
-  .btn { @apply inline-block cursor-pointer rounded-full bg-hoja px-7 py-3 text-[.95rem] font-normal text-lino no-underline transition-colors hover:bg-bosque; }
+  .wrap { @apply mx-auto max-w-[1180px] px-5; }
+  .btn { @apply inline-block cursor-pointer rounded-full bg-tinta px-7 py-3 text-[.95rem] font-normal text-crema no-underline transition-colors hover:bg-black; }
   .btn-alt { @apply bg-transparent text-current shadow-[inset_0_0_0_1.5px_currentColor] hover:bg-transparent; }
-  .lab { @apply text-[.78rem] font-medium uppercase tracking-[.2em]; }
-  .tile { @apply rounded-[28px] bg-panel p-8; }
+  .btn-claro { @apply bg-crema text-tinta hover:bg-white; }
+  .lab { @apply text-[.75rem] font-medium uppercase tracking-[.2em]; }
+  .tile { @apply rounded-[32px] bg-panel p-8; }
+  /* Formas orgánicas: una esquina más cerrada que las otras tres */
+  .forma-a { @apply rounded-[clamp(32px,6vw,64px)_clamp(32px,6vw,64px)_clamp(32px,6vw,64px)_16px]; }
+  .forma-b { @apply rounded-[16px_clamp(32px,6vw,64px)_clamp(32px,6vw,64px)_clamp(32px,6vw,64px)]; }
   .field { @apply w-full rounded-2xl border-[1.5px] border-line bg-bg px-3.5 py-3 text-base text-ink; }
   .chip { @apply cursor-pointer rounded-2xl border-[1.5px] border-line bg-panel p-3.5 text-left text-[.95rem] font-normal text-ink disabled:cursor-not-allowed disabled:line-through disabled:opacity-40; }
   .chip[aria-pressed='true'] { @apply border-tinta text-tinta; }
   .steps { @apply mt-6 grid gap-4 md:grid-cols-3; }
 }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+/* En modo oscuro el botón principal se invierte para que se siga viendo sobre el fondo. */
+@media (prefers-color-scheme: dark) {
+  .btn:not(.btn-alt):not(.btn-claro) { background: #EEE8DD; color: #2F3A33; }
+  .btn:not(.btn-alt):not(.btn-claro):hover { background: #FFFFFF; }
+}
+/* Dentro de un bloque de color pastel, el botón principal es siempre oscuro. */
+.pastel .btn:not(.btn-alt):not(.btn-claro) { background: #2F3A33; color: #FFF9F2; }
+.pastel .btn:not(.btn-alt):not(.btn-claro):hover { background: #000; }
+
+/* Animación de la portada: las cuatro formas crecen, se dibuja su icono y aparece la S. */
+@keyframes sy-crecer { 0% { transform: scale(0); } 70% { transform: scale(1.05); } 100% { transform: scale(1); } }
+@keyframes sy-subir { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes sy-trazo { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.sy-crecer { animation: sy-crecer .8s cubic-bezier(.3,.7,.3,1) both; }
+.sy-subir { animation: sy-subir .9s ease-out both; }
+.sy-icono :is(path, circle) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sy-trazo 1.2s ease-out both; animation-delay: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .sy-icono :is(path, circle) { stroke-dashoffset: 0; }
+}

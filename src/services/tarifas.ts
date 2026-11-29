@@ -24,7 +24,7 @@ export const BLOQUES: Bloque[] = [
     slug: 'psicologia',
     nombre: 'Psicología',
     dimension: 'Mente',
-    soft: 'bg-amarillo/25',
+    soft: 'bg-amarillo/40',
     dot: 'bg-amarillo',
     intro: 'Acompañamiento emocional para adultos, parejas, familias y menores.',
     tarifas: [
@@ -42,7 +42,7 @@ export const BLOQUES: Bloque[] = [
     slug: 'fisioterapia',
     nombre: 'Fisioterapia',
     dimension: 'Cuerpo',
-    soft: 'bg-verde/25',
+    soft: 'bg-verde/40',
     dot: 'bg-verde',
     intro: 'Valoración y tratamiento del movimiento, el dolor y la funcionalidad.',
     tarifas: [
@@ -59,7 +59,7 @@ export const BLOQUES: Bloque[] = [
     slug: 'logopedia',
     nombre: 'Logopedia',
     dimension: 'Voz',
-    soft: 'bg-azul/25',
+    soft: 'bg-azul/40',
     dot: 'bg-azul',
     intro: 'Valoración e intervención del lenguaje, el habla, la voz y la deglución.',
     tarifas: [
@@ -78,7 +78,7 @@ export const BLOQUES: Bloque[] = [
     slug: 'nutricion',
     nombre: 'Nutrición',
     dimension: 'Alimento',
-    soft: 'bg-naranja/25',
+    soft: 'bg-naranja/40',
     dot: 'bg-naranja',
     intro: 'Alimentación personalizada para cada etapa y cada objetivo.',
     tarifas: [

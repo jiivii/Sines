@@ -15,15 +15,17 @@ const CUERPOS: Record<string, ComponentType> = {
 
 export function BlogIndex() {
   return (
-    <div className="wrap mt-14">
-      <span className="lab">Blog</span>
-      <h1 className="mb-2 mt-2 text-[clamp(2.2rem,5vw,3.4rem)]">Guías para cuidar tu salud y la de tu familia</h1>
-      <p className="text-soft">Artículos del equipo de Sinestesya sobre psicología, logopedia, fisioterapia y nutrición.</p>
+    <div className="wrap mt-6">
+      <section className="pastel forma-a bg-rosa p-[clamp(28px,6vw,60px)] text-tinta">
+        <span className="lab text-[#9A513D]">Blog</span>
+        <h1 className="mb-2 mt-2 max-w-[20ch] text-[clamp(2.1rem,5vw,3.2rem)]">Guías para cuidar tu salud y la de tu familia</h1>
+        <p className="mb-0 text-[#4A3F3A]">Artículos del equipo de Sinestesya sobre psicología, logopedia, fisioterapia y nutrición.</p>
+      </section>
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         {ARTICULOS.map((a) => {
           const area = getArea(a.area)
           return (
-            <Link key={a.slug} to={`/blog/${a.slug}`} className={`${area?.soft ?? 'bg-panel'} flex flex-col rounded-[28px] p-7 no-underline transition-transform hover:-translate-y-1`}>
+            <Link key={a.slug} to={`/blog/${a.slug}`} className={`${area?.soft ?? 'bg-panel'} flex flex-col rounded-[40px_40px_40px_12px] p-8 no-underline transition-transform hover:-translate-y-1`}>
               <span className="lab text-[.7rem]">{area?.nombre} · {fmtFechaArticulo(a.fecha)}</span>
               <h2 className="mt-3 text-[clamp(1.6rem,3vw,2rem)]">{a.titulo}</h2>
               <p className="mb-0 text-soft">{a.descripcion}</p>

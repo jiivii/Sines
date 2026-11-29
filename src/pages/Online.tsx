@@ -12,7 +12,7 @@ export default function Online() {
   const wa = useWhatsApp()
   return (
     <div className="wrap">
-      <section className="mt-10 rounded-[40px] bg-azul/30 p-[clamp(28px,6vw,64px)]">
+      <section className="pastel forma-a mt-6 bg-[#DCE9EF] p-[clamp(28px,6vw,60px)] text-tinta">
         <span className="lab">Atención online</span>
         <h1 className="mb-3 mt-3">Salud a distancia<span className="sr-only">:</span>{' '}<span className="mt-2 block text-[.42em] font-light italic leading-tight">psicología, logopedia y nutrición online</span></h1>
         <p className="max-w-[62ch] text-[1.15rem]">Atendemos también online para que la distancia, el horario o la falta de tiempo no sean un obstáculo. Cuéntanos qué necesitas y te indicamos qué sesiones se pueden hacer a distancia y cuáles es mejor hacer en el centro.</p>
@@ -24,7 +24,7 @@ export default function Online() {
 
       <section className="mt-16 grid gap-4 md:grid-cols-3">
         {VENTAJAS.map((v) => (
-          <div key={v.titulo} className="rounded-[26px] bg-panel p-6">
+          <div key={v.titulo} className="rounded-[32px] bg-panel p-6">
             <span className="block h-2.5 w-2.5 rounded-full bg-azul" />
             <h2 className="mb-0 mt-3 font-serif text-2xl">{v.titulo}</h2>
             <p className="mb-0 mt-2 text-[.92rem] text-soft">{v.texto}</p>
@@ -39,7 +39,7 @@ export default function Online() {
           <p className="text-soft">No todas las sesiones funcionan igual a distancia. En la primera conversación valoramos tu caso y te proponemos el formato más adecuado: online, presencial o una combinación de ambos.</p>
           <p className="text-soft">La atención online está disponible para psicología, logopedia y nutrición, y para el acompañamiento a familias. En fisioterapia valoramos contigo qué partes del proceso pueden hacerse a distancia.</p>
         </div>
-        <div className="rounded-[26px] bg-panel p-8">
+        <div className="rounded-[32px] bg-panel p-8">
           <span className="lab">Necesitas</span>
           <ul className="m-0 mt-3 list-none space-y-2 p-0">
             {['Un dispositivo con cámara y micrófono', 'Conexión a internet estable', 'Un espacio tranquilo y privado', 'Ganas de cuidarte con continuidad'].map((x) => (
@@ -49,7 +49,7 @@ export default function Online() {
         </div>
       </section>
 
-      <section className="mt-20 rounded-[28px] bg-azul/20 p-8 text-center">
+      <section className="forma-b mt-20 bg-azul/40 p-[clamp(28px,5vw,52px)] text-center">
         <p className="mx-auto mb-3 max-w-[34ch] font-serif text-3xl font-light italic">La distancia no tiene por qué separarte de tu bienestar.</p>
         <p className="mx-auto mb-5 max-w-[52ch] text-soft">Escríbenos y te contamos qué sesiones encajan mejor contigo.</p>
         <div className="flex flex-wrap justify-center gap-3">

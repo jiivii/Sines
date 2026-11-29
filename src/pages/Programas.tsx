@@ -20,7 +20,7 @@ export default function Programas() {
   const wa = useWhatsApp()
   return (
     <div className="wrap">
-      <section className="mt-10 rounded-[40px] bg-naranja/30 p-[clamp(28px,6vw,64px)]">
+      <section className="pastel forma-a mt-6 bg-[#DCE8DE] p-[clamp(28px,6vw,60px)] text-tinta">
         <span className="lab">Programas a medida</span>
         <h1 className="mb-3 mt-3">Salud también en colegios y empresas</h1>
         <p className="max-w-[62ch] text-[1.15rem]">Llevamos la mirada multidisciplinar de Sinestesya a centros educativos y empresas. Cuéntanos qué necesita tu centro o tu empresa y diseñamos el programa contigo.</p>
@@ -31,23 +31,23 @@ export default function Programas() {
       </section>
 
       <section className="mt-16 grid gap-6 md:grid-cols-2">
-        <div className="rounded-[28px] bg-panel p-8">
+        <div className="rounded-[40px] bg-panel p-8">
           <span className="lab">Para centros educativos</span>
           <h2 className="mt-2">Acompañar también en el aula</h2>
           <p className="text-soft">Detección temprana, formación y talleres para que familias y profesorado tengan herramientas compartidas.</p>
           <ul className="m-0 mt-4 list-none space-y-0 p-0">
             {CENTROS.map((x) => (
-              <li key={x} className="relative border-t border-line py-3 pl-6 before:absolute before:left-0 before:top-[1.35rem] before:h-2.5 before:w-2.5 before:rounded-full before:bg-naranja before:content-['']">{x}</li>
+              <li key={x} className="relative border-t border-line py-3 pl-6 before:absolute before:left-0 before:top-[1.35rem] before:h-2.5 before:w-2.5 before:rounded-full before:bg-verde before:content-['']">{x}</li>
             ))}
           </ul>
         </div>
-        <div className="rounded-[28px] bg-panel p-8">
+        <div className="rounded-[40px] bg-panel p-8">
           <span className="lab">Para empresas</span>
           <h2 className="mt-2">Cuidar a las personas que cuidan el negocio</h2>
           <p className="text-soft">Programas breves y prácticos que encajan en la jornada laboral y mejoran el bienestar del equipo.</p>
           <ul className="m-0 mt-4 list-none space-y-0 p-0">
             {EMPRESAS.map((x) => (
-              <li key={x} className="relative border-t border-line py-3 pl-6 before:absolute before:left-0 before:top-[1.35rem] before:h-2.5 before:w-2.5 before:rounded-full before:bg-naranja before:content-['']">{x}</li>
+              <li key={x} className="relative border-t border-line py-3 pl-6 before:absolute before:left-0 before:top-[1.35rem] before:h-2.5 before:w-2.5 before:rounded-full before:bg-verde before:content-['']">{x}</li>
             ))}
           </ul>
         </div>
@@ -59,12 +59,12 @@ export default function Programas() {
           <h2 className="mt-2">Un programa pensado con vosotros</h2>
           <p className="text-soft">Escuchamos la necesidad real del centro o de la empresa, proponemos un formato y ajustamos contenidos, duración y horarios. Después revisamos el resultado con vosotros.</p>
         </div>
-        <div className="rounded-[26px] bg-naranja/20 p-8">
+        <div className="forma-a bg-verde/40 p-8">
           <p className="mb-0 font-serif text-2xl font-light italic">Psicología, logopedia, fisioterapia y nutrición también fuera de la consulta.</p>
         </div>
       </section>
 
-      <section className="mt-20 rounded-[28px] bg-naranja/20 p-8 text-center">
+      <section className="forma-b mt-20 bg-verde/40 p-[clamp(28px,5vw,52px)] text-center">
         <p className="mx-auto mb-3 max-w-[34ch] font-serif text-3xl font-light italic">Diseñamos el programa contigo.</p>
         <p className="mx-auto mb-5 max-w-[52ch] text-soft">Cuéntanos qué necesita tu centro educativo o tu empresa y te proponemos una propuesta a medida.</p>
         <div className="flex flex-wrap justify-center gap-3">
