@@ -49,7 +49,18 @@
 .sy-subir { animation: sy-subir .9s ease-out both; }
 .sy-icono :is(path, circle) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sy-trazo 1.2s ease-out both; animation-delay: inherit; }
 
+/* Ilustraciones de las especialidades (GraficoArea): se dibujan una vez y luego se mueven muy despacio. */
+@keyframes sy-aparecer { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes sy-balanceo { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@keyframes sy-flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes sy-parpadeo { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+.sy-dibujo { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sy-trazo 2.6s ease-out .3s both; }
+.sy-aparecer { transform-box: fill-box; transform-origin: center; animation: sy-aparecer .7s cubic-bezier(.3,.7,.3,1) both; }
+.sy-balanceo { transform-box: fill-box; transform-origin: 50% 100%; animation: sy-balanceo 6s ease-in-out infinite; }
+.sy-flotar { animation: sy-flotar 6s ease-in-out infinite; }
+.sy-parpadeo { animation: sy-parpadeo 1.4s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .sy-icono :is(path, circle) { stroke-dashoffset: 0; }
+  .sy-icono :is(path, circle), .sy-dibujo { stroke-dashoffset: 0; }
 }

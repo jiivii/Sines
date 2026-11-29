@@ -3,7 +3,7 @@ import AreaCard from '../components/AreaCard'
 import { AREAS, CONTACTO } from '../services/areas'
 import { SITE } from '../config'
 import { useWhatsApp } from '../hooks/useWhatsApp'
-import simbolo from '../assets/s-sinestesya.webp'
+import simbolo from '../assets/s-sinestesya.svg'
 
 const COMO_TRABAJAMOS = [
   { titulo: 'Escucha y valoración', descripcion: 'Empezamos entendiendo a cada persona y su contexto, sin ideas preconcebidas.' },
@@ -65,7 +65,7 @@ export default function QuienesSomos() {
           <span className="sy-crecer absolute bottom-[2%] right-[6%] h-[42%] w-[42%] rounded-full bg-azul/50" style={{ animationDelay: '.15s' }} />
           <span className="sy-crecer absolute right-[16%] top-[9%] h-[32%] w-[32%] rounded-full bg-verde/50" style={{ animationDelay: '.3s' }} />
           <span className="sy-crecer absolute bottom-[9%] left-[13%] h-[28%] w-[28%] rounded-full bg-naranja/50" style={{ animationDelay: '.45s' }} />
-          <img src={simbolo} alt="" width={125} height={180} className="sy-subir relative h-[78%] w-auto" style={{ animationDelay: '.5s' }} />
+          <img src={simbolo} alt="" width={125} height={175} className="sy-subir relative h-[78%] w-auto" style={{ animationDelay: '.5s' }} />
         </div>
       </section>
 

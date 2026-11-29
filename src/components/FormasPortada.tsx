@@ -1,4 +1,4 @@
-import s from '../assets/s-sinestesya.webp'
+import s from '../assets/s-sinestesya.svg'
 
 /**
  * Animación de la portada: las cuatro formas de las especialidades crecen una tras otra,
@@ -31,7 +31,7 @@ export default function FormasPortada() {
         </div>
       ))}
       <div className="sy-crecer absolute left-1/2 top-1/2 -ml-[52px] -mt-[52px] flex h-[104px] w-[104px] items-center justify-center rounded-full bg-crema shadow-[0_0_0_8px_#F8DED5] sm:-ml-[59px] sm:-mt-[59px] sm:h-[118px] sm:w-[118px]" style={{ animationDelay: '1.6s' }}>
-        <img src={s} alt="" width={125} height={180} className="h-[66px] w-auto sm:h-[74px]" />
+        <img src={s} alt="" width={125} height={175} className="h-[66px] w-auto sm:h-[74px]" />
       </div>
     </div>
   )

@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import AreaCard from '../components/AreaCard'
-import { AREAS, CONTACTO, ZONA, getArea, PASTEL, TINTA, FUERTE } from '../services/areas'
+import GraficoArea from '../components/GraficoArea'
+import { AREAS, CONTACTO, ZONA, getArea, PASTEL, TINTA } from '../services/areas'
 import { SITE } from '../config'
 import { useWhatsApp } from '../hooks/useWhatsApp'
 import { getTarifas } from '../services/tarifas'
@@ -41,7 +42,7 @@ export default function Servicio() {
             {primera && <p className="mb-0 mt-4 text-[.95rem]"><span className="font-medium">{primera.servicio}:</span> {primera.precio} · {primera.detalle}</p>}
             <p className="mb-0 mt-3 text-[.85rem]">Atención presencial en La Puebla de Alfindén, cerca de {ZONA.municipios.slice(0, 2).join(' y ')}, y online. Las áreas concretas se definen en la primera valoración.</p>
           </div>
-          <svg viewBox="0 0 100 100" aria-hidden="true" className="max-w-[150px] justify-self-center md:max-w-[300px]"><path fill={FUERTE[area.slug]} d={area.blob} /></svg>
+          <GraficoArea slug={area.slug} className="w-full max-w-[210px] justify-self-center md:max-w-[340px]" />
         </div>
       </div>
       </div>
