@@ -2,7 +2,7 @@ import type { Area, AreaSlug } from '../types'
 
 export const AREAS: Area[] = [
   {
-    slug: 'psicologia', nombre: 'Psicología', dimension: 'Mente', bg: 'bg-amarillo', soft: 'bg-amarillo/25', hex: '#F5C35E',
+    slug: 'psicologia', nombre: 'Psicología', dimension: 'Mente', bg: 'bg-amarillo', soft: 'bg-amarillo/40', hex: '#E9C979',
     sub: 'Bienestar emocional',
     intro: 'Acompañamos las emociones, la conducta y el desarrollo personal.',
     claim: 'Un espacio para entenderte con calma.',
@@ -18,7 +18,7 @@ export const AREAS: Area[] = [
     blob: 'M20 30c8-16 34-20 52-8 16 12 14 34 4 46-14 14-40 14-54 2C10 60 12 42 20 30z'
   },
   {
-    slug: 'logopedia', nombre: 'Logopedia', dimension: 'Voz', bg: 'bg-azul', soft: 'bg-azul/25', hex: '#6B92DB',
+    slug: 'logopedia', nombre: 'Logopedia', dimension: 'Voz', bg: 'bg-azul', soft: 'bg-azul/40', hex: '#7FA3B5',
     sub: 'Comunicación y lenguaje',
     intro: 'Mejoramos la comunicación, el habla, la voz y la deglución.',
     claim: 'Comunicarse es poder contar quién eres.',
@@ -34,7 +34,7 @@ export const AREAS: Area[] = [
     blob: 'M24 24c14-14 44-12 56 6 10 16 4 40-14 50-18 8-44 0-50-20-4-14 0-28 8-36z'
   },
   {
-    slug: 'fisioterapia', nombre: 'Fisioterapia', dimension: 'Cuerpo', bg: 'bg-verde', soft: 'bg-verde/25', hex: '#88C57E',
+    slug: 'fisioterapia', nombre: 'Fisioterapia', dimension: 'Cuerpo', bg: 'bg-verde', soft: 'bg-verde/40', hex: '#8DAA91',
     sub: 'Movimiento y funcionalidad',
     intro: 'Recuperamos el movimiento y cuidamos la funcionalidad del cuerpo.',
     claim: 'Moverte mejor, con menos dolor.',
@@ -50,7 +50,7 @@ export const AREAS: Area[] = [
     blob: 'M16 40c6-20 30-30 50-22 20 8 26 30 16 48-10 18-36 22-52 10C12 68 10 52 16 40z'
   },
   {
-    slug: 'nutricion', nombre: 'Nutrición', dimension: 'Alimento', bg: 'bg-naranja', soft: 'bg-naranja/25', hex: '#ED8936',
+    slug: 'nutricion', nombre: 'Nutrición', dimension: 'Alimento', bg: 'bg-naranja', soft: 'bg-naranja/40', hex: '#DF9A87',
     sub: 'Salud y equilibrio',
     intro: 'Diseñamos una alimentación a tu medida para cada etapa.',
     claim: 'Comer bien, sin obsesiones ni prohibiciones.',
@@ -89,4 +89,17 @@ export const CONTACTO = {
   /** Enlace a Google Maps (solo enlace: no se incrusta el mapa para no añadir cookies). */
   mapa: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Calle Fuertes 1 Bis, 50171 La Puebla de Alfindén, Zaragoza'),
   horario: 'de lunes a viernes, de 9\u00a0h a 21\u00a0h'
+}
+
+/** Fondo pastel sólido de cada especialidad (cabeceras de página; se lee igual en modo oscuro). */
+export const PASTEL: Record<AreaSlug, string> = {
+  psicologia: 'bg-[#F6E8C4]', logopedia: 'bg-[#DCE9EF]', fisioterapia: 'bg-[#DCE8DE]', nutricion: 'bg-[#F8DED5]',
+}
+/** Color de texto oscuro de cada especialidad, para etiquetas sobre el pastel (contraste AA). */
+export const TINTA: Record<AreaSlug, string> = {
+  psicologia: 'text-[#7A5C17]', logopedia: 'text-[#3F6A7E]', fisioterapia: 'text-[#4D7254]', nutricion: 'text-[#9A513D]',
+}
+/** Color fuerte de cada especialidad (formas decorativas). */
+export const FUERTE: Record<AreaSlug, string> = {
+  psicologia: '#E9C979', logopedia: '#A9C6D3', fisioterapia: '#9DBBA2', nutricion: '#EDA58F',
 }
