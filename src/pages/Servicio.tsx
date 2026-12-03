@@ -9,6 +9,7 @@ import FaqList from '../components/Faq'
 import { faqServicio } from '../services/faq'
 import { ARTICULOS } from '../content/articulos'
 import { PROBLEMAS } from '../content/problemas'
+import { CONEXIONES } from '../content/conexiones'
 import NotFound from './NotFound'
 
 export default function Servicio() {
@@ -141,6 +142,22 @@ export default function Servicio() {
             </ul>
           </section>
         )}
+
+        <section className="mt-20">
+          <span className="lab">Trabajamos en equipo</span>
+          <h2 className="mt-2">{area.nombre} junto a otras especialidades</h2>
+          <ul className="m-0 mt-6 grid list-none gap-4 p-0 md:grid-cols-3">
+            {CONEXIONES[area.slug].map((c) => {
+              const otra = getArea(c.a)!
+              return (
+                <li key={c.a} className={`${otra.soft} rounded-[28px] p-6`}>
+                  <span className="lab text-[.7rem]">{otra.nombre}</span>
+                  <p className="mb-0 mt-2">{c.antes}<Link to={`/${c.a}`} className="font-medium underline">{c.enlace}</Link>{c.despues}</p>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
 
         <section className="mt-14">
           <span className="lab">También en Sinestesya</span>
