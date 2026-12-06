@@ -83,6 +83,7 @@ export default function ProblemaPage() {
                 </li>
               ))}
             </ul>
+            {p.notaPrimera && <p className="mt-3 max-w-[720px]">{p.notaPrimera}</p>}
             <p className="mt-3 text-[.9rem] text-soft">
               Después, las sesiones siguen el <Link to={`/tarifas#${p.area}`} className="underline">tarifario de {area.nombre.toLowerCase()}</Link>. No trabajamos con mutuas.
             </p>

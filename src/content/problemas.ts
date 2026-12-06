@@ -23,6 +23,8 @@ export interface Problema {
   como: { titulo: string; texto: string }[]
   /** Servicios del tarifario que corresponden a la primera visita. */
   primera: { area: AreaSlug; servicio: string }[]
+  /** Aclaración opcional bajo los precios de la primera visita. */
+  notaPrimera?: string
   /** Aviso destacado (p. ej. cuándo acudir a urgencias). */
   aviso?: string
   faq: Faq[]
@@ -70,22 +72,20 @@ export const PROBLEMAS: Problema[] = [
     otras: ['logopedia'],
     intro: 'El TDAH (trastorno por déficit de atención e hiperactividad) y el TEA (trastorno del espectro autista) afectan a cómo un niño presta atención, se comunica, se relaciona o regula su conducta. Cada niño es distinto, y lo que más ayuda es un plan adaptado a él, coordinado entre profesionales, familia y colegio.',
     paraTi: [
-      'A tu hijo/a le cuesta mucho mantener la atención, se mueve sin parar o actúa sin pensar, y eso le afecta en casa o en clase.',
+      'A tu hijo o hija le cuesta mucho mantener la atención, se mueve sin parar o actúa sin pensar, y eso le afecta en casa o en clase.',
       'Notas dificultades para comunicarse, para jugar con otros niños o para adaptarse a los cambios.',
       'Ya tiene un diagnóstico de TDAH o TEA y buscáis apoyo terapéutico cerca de casa.',
       'El colegio os ha comentado que vale la pena valorarlo.',
     ],
     como: [
-      { titulo: 'Valoración', texto: 'Psicología valora la atención, la conducta y las emociones; logopedia, la comunicación y el lenguaje cuando hace falta. Si el niño ya tiene informes, partimos de ellos.' },
-      { titulo: 'Plan coordinado', texto: 'Definimos objetivos comunes entre las dos disciplinas y, con vuestro permiso, nos coordinamos con el pediatra, el neuropediatra o el colegio.' },
+      { titulo: 'Valoración', texto: 'Psicología valora la atención, la conducta y las emociones y, si hace falta, logopedia valora la comunicación y el lenguaje. La valoración puede llevar varias sesiones. Si el niño ya tiene informes, partimos de ellos.' },
+      { titulo: 'Plan coordinado', texto: 'Definimos objetivos comunes entre las dos disciplinas y, con vuestro permiso, nos coordinamos con el pediatra, el neuropediatra, la Unidad de Salud Mental Infanto-Juvenil o el colegio.' },
       { titulo: 'Familia dentro del plan', texto: 'Os damos pautas para casa y revisamos juntos la evolución, porque los avances se consolidan en el día a día.' },
     ],
-    primera: [
-      { area: 'psicologia', servicio: 'Primera consulta / sesión individual' },
-      { area: 'logopedia', servicio: 'Valoración inicial' },
-    ],
+    primera: [{ area: 'psicologia', servicio: 'Primera consulta / sesión individual' }],
+    notaPrimera: 'La primera visita es con psicología. Si hace falta, se añade una valoración de logopedia. La valoración puede llevar varias sesiones y el informe escrito es aparte.',
     faq: [
-      { q: '¿Hacéis el diagnóstico?', a: 'Hacemos una valoración psicológica y logopédica que ayuda a entender qué le pasa al niño. Cuando hace falta, nos coordinamos con el pediatra o el neuropediatra, que intervienen en el diagnóstico médico.' },
+      { q: '¿Hacéis el diagnóstico?', a: 'No emitimos un diagnóstico como tal. Hacemos una valoración psicológica, y logopédica si hace falta, que ayuda a entender qué le pasa al niño y a orientar el trabajo. Para el diagnóstico nos coordinamos con el pediatra, el neuropediatra o la Unidad de Salud Mental Infanto-Juvenil.' },
       { q: '¿Necesito un diagnóstico para empezar?', a: 'No. Podemos empezar a trabajar con las dificultades que observáis, tenga o no un diagnóstico.' },
       { q: '¿Trabajáis con el colegio?', a: 'Sí, con vuestra autorización compartimos pautas con el tutor o el equipo de orientación para que todos vayamos en la misma dirección.' },
     ],
