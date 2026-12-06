@@ -60,7 +60,7 @@ export const PROBLEMAS: Problema[] = [
       { q: '¿Las pérdidas de orina son normales después de tener hijos o con la edad?', a: 'Son frecuentes, pero no hay que resignarse: en muchos casos mejoran con fisioterapia. Merece la pena consultarlo.' },
       { q: '¿Es solo para mujeres?', a: 'No. También tratamos a hombres, por ejemplo con pérdidas de orina después de una cirugía de próstata.' },
     ],
-    revisado: false,
+    revisado: true,
   },
   {
     slug: 'tdah-y-tea',
@@ -89,7 +89,7 @@ export const PROBLEMAS: Problema[] = [
       { q: '¿Necesito un diagnóstico para empezar?', a: 'No. Podemos empezar a trabajar con las dificultades que observáis, tenga o no un diagnóstico.' },
       { q: '¿Trabajáis con el colegio?', a: 'Sí, con vuestra autorización compartimos pautas con el tutor o el equipo de orientación para que todos vayamos en la misma dirección.' },
     ],
-    revisado: false,
+    revisado: true,
   },
   {
     slug: 'dislexia',
