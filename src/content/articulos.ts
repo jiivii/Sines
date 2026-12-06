@@ -24,8 +24,8 @@ export const ARTICULOS: Articulo[] = [
     titulo: '¿Cuándo llevar a mi hijo al logopeda?',
     descripcion: 'Qué se espera del lenguaje a cada edad, señales para consultar sin esperar y qué pasa en la primera visita al logopeda. Guía para familias.',
     area: 'logopedia',
-    fecha: '2026-11-16',
-    revisado: false,
+    fecha: '2026-12-06',
+    revisado: true,
     faq: [
       {
         q: '¿Es normal que a los 4 años no pronuncie la «rr»?',

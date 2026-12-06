@@ -15,8 +15,8 @@ const SENALES = [
   'A los 18 meses no dice ninguna palabra.',
   'A los 2 años dice muy pocas palabras o no junta dos.',
   'A los 3 años las personas de fuera de la familia no le entienden.',
-  'Pierde palabras o habilidades que ya tenía. En este caso, coméntalo también con el pediatra.',
-  'Tartamudea durante más de unos meses, con tensión o con señales de que le hace sufrir.',
+  'Pierde palabras o habilidades que ya tenía, a cualquier edad. En este caso, coméntalo cuanto antes con el pediatra.',
+  'Tartamudea durante más de 6 meses aproximadamente, con tensión o con señales de que le hace sufrir.',
   'Tiene la voz ronca durante semanas sin estar resfriado.',
   'Le cuesta masticar o tragar, se atraganta a menudo o respira casi siempre por la boca.',
   'Ya en primaria, le cuesta mucho aprender a leer, confunde letras de forma persistente o lee mucho más despacio que sus compañeros.',
@@ -26,7 +26,7 @@ const CASA = [
   { t: 'Háblale mucho y escúchale', d: 'Pon palabras a lo que hacéis juntos y dale tiempo para responder, aunque tarde.' },
   { t: 'No le corrijas, repítelo bien', d: 'Si dice «mira, un tote», responde «sí, ¡un coche rojo!». Así oye el modelo correcto sin sentirse corregido.' },
   { t: 'Leed cuentos juntos', d: 'Señala dibujos, pregúntale qué pasa y deja que termine frases que ya conoce.' },
-  { t: 'Menos pantallas, más juego', d: 'El lenguaje se aprende en la conversación con otras personas, no viendo vídeos.' },
+  { t: 'Menos pantallas, más juego', d: 'El lenguaje se aprende conversando: las pantallas no sustituyen la conversación con otras personas.' },
 ]
 
 const h2 = 'mt-12 text-[clamp(1.6rem,3.4vw,2.2rem)]'
@@ -67,7 +67,7 @@ export default function CuandoLlevarAlLogopeda() {
         En la <strong className="font-medium">valoración inicial</strong>{valoracion && <> ({valoracion.detalle} · {valoracion.precio})</>} hablamos con la familia sobre el desarrollo del niño y observamos cómo se comunica a través del juego y de pruebas adaptadas a su edad. Si tienes informes del pediatra, del colegio o de otros profesionales, tráelos.
       </p>
       <p>
-        Después, en la <strong className="font-medium">devolución de resultados</strong>{devolucion && <> ({devolucion.detalle} · {devolucion.precio})</>}, te explicamos lo que hemos visto, si hace falta intervención y cómo sería el plan de trabajo. Si el caso lo necesita, coordinamos la valoración con psicología o fisioterapia dentro del mismo equipo.
+        Después, en la <strong className="font-medium">devolución de resultados</strong>{devolucion && <> ({devolucion.detalle} · {devolucion.precio})</>}, te explicamos lo que hemos visto, si hace falta intervención y cómo sería el plan de trabajo. Si el caso lo necesita, coordinamos la valoración con psicología dentro del mismo equipo.
       </p>
 
       <h2 className={h2}>Cómo ayudar en casa desde hoy</h2>
