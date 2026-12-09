@@ -1,8 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import Logo from '../components/Logo'
 import { AREAS, CONTACTO, zonaTexto } from '../services/areas'
-import { EMPRESA, SITE } from '../config'
+import { EMPRESA, REDES, SITE } from '../config'
 import { useWhatsApp } from '../hooks/useWhatsApp'
 import { aplicarSeo } from '../seo'
 import { getArticulo } from '../content/articulos'
@@ -28,10 +28,19 @@ const EXTRAS = [
   { to: '/blog', label: 'Blog' },
 ]
 
+/** Enlaces sueltos de la cabecera (el resto va dentro de «Especialidades»). */
+const MENU = [
+  { to: '/quienes-somos', label: 'Quiénes somos' },
+  { to: '/tarifas', label: 'Tarifas' },
+  { to: '/blog', label: 'Blog' },
+]
+
 export default function MainLayout() {
   const wa = useWhatsApp()
   const { pathname, hash } = useLocation()
+  const especialidades = useRef<HTMLDetailsElement>(null)
   useEffect(() => {
+    if (especialidades.current) especialidades.current.open = false
     const destino = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
     if (destino) destino.scrollIntoView()
     else window.scrollTo(0, 0)
@@ -42,55 +51,56 @@ export default function MainLayout() {
   return (
     <>
       <header className="z-20 border-b border-line bg-bg md:sticky md:top-0">
-        <div className="wrap flex flex-wrap items-center gap-x-4 gap-y-1 py-2.5">
+        <div className="wrap flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5">
           <Link to="/" className="order-1 flex items-center gap-3" aria-label="Sinestesya, inicio">
             <span className="w-[64px] rounded-[14px] dark:bg-lino dark:px-1.5 dark:py-1 sm:w-[78px]"><Logo /></span>
             <span className="hidden flex-col border-l border-line pl-3 leading-tight sm:flex">
               <span className="font-serif text-lg text-ink">Salud integral</span>
-              <span className="lab mt-1 text-[.58rem] text-soft">Centro multidisciplinar</span>
+              <span className="lab mt-1 text-[.7rem] tracking-[.12em] text-soft">Centro multidisciplinar</span>
             </span>
           </Link>
           {SITE.reservasAbiertas ? (
-            <Link to="/reservar" className="btn order-2 ml-auto !px-5 !py-2 xl:order-3 xl:ml-0">Reservar</Link>
+            <Link to="/reservar" className="btn order-2 ml-auto !px-5 !py-2 lg:order-3 lg:ml-0">Reservar</Link>
           ) : (
-            <a href={wa} target="_blank" rel="noreferrer" className="btn order-2 ml-auto !px-5 !py-2 xl:order-3 xl:ml-0">Pedir cita</a>
+            <a href={wa} target="_blank" rel="noreferrer" className="btn order-2 ml-auto !px-5 !py-2 lg:order-3 lg:ml-0">Pedir cita</a>
           )}
-          {/* En móvil el menú se desliza: el degradado de la derecha indica que hay más opciones */}
-          <div className="relative order-3 -mx-5 w-[calc(100%+2.5rem)] after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-12 after:bg-[linear-gradient(to_left,var(--bg),transparent)] after:content-[''] xl:order-2 xl:mx-0 xl:ml-auto xl:w-auto xl:after:hidden">
-          <nav aria-label="Principal" className="flex items-center gap-1.5 overflow-x-auto px-5 pr-12 [scrollbar-width:none] xl:px-0 xl:pr-0 [&::-webkit-scrollbar]:hidden">
-            {AREAS.map((a) => (
-              <NavLink key={a.slug} to={`/${a.slug}`}
-                className={({ isActive }) => `${pill[a.slug]} whitespace-nowrap rounded-full px-4 py-2 text-[.92rem] font-normal no-underline transition-shadow hover:shadow-[inset_0_0_0_1.5px_currentColor] ${isActive ? 'shadow-[inset_0_0_0_1.5px_currentColor]' : ''}`}>
-                {a.nombre}
+          {/* Los enlaces están en el HTML aunque el desplegable esté cerrado: Google los rastrea igual. */}
+          <nav aria-label="Principal" className="order-3 -mx-2.5 flex w-[calc(100%+1.25rem)] flex-wrap items-center gap-0.5 text-[.92rem] sm:mx-0 sm:w-full sm:gap-1 sm:text-[.95rem] lg:order-2 lg:ml-auto lg:w-auto">
+            <details ref={especialidades} className="group relative">
+              <summary className="flex cursor-pointer list-none items-center gap-1.5 rounded-full px-2.5 py-2 hover:bg-panel sm:px-3.5 [&::-webkit-details-marker]:hidden">
+                Especialidades
+                <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" className="transition-transform group-open:rotate-180"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+              </summary>
+              <div className="absolute left-0 top-full z-30 mt-2 w-64 rounded-[24px] border border-line bg-bg p-3 shadow-[0_12px_32px_rgba(47,58,51,.12)]">
+                <ul className="m-0 list-none space-y-1 p-0">
+                  {AREAS.map((a) => (
+                    <li key={a.slug}>
+                      <NavLink to={`/${a.slug}`} className={`${pill[a.slug]} block rounded-full px-4 py-2 no-underline hover:shadow-[inset_0_0_0_1.5px_currentColor]`}>{a.nombre}</NavLink>
+                    </li>
+                  ))}
+                </ul>
+                <ul className="m-0 mt-2 list-none space-y-0.5 border-t border-line p-0 pt-2">
+                  {EXTRAS.slice(0, 2).map((e) => (
+                    <li key={e.to}><NavLink to={e.to} className="block rounded-full px-4 py-1.5 no-underline hover:bg-panel">{e.label}</NavLink></li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+            {MENU.map((m) => (
+              <NavLink key={m.to} to={m.to}
+                className={({ isActive }) => `whitespace-nowrap rounded-full px-2.5 py-2 font-normal no-underline hover:bg-panel sm:px-3.5 ${isActive ? 'shadow-[inset_0_0_0_1.5px_currentColor]' : ''}`}>
+                {m.label}
               </NavLink>
             ))}
-            <NavLink to="/quienes-somos"
-              className={({ isActive }) => `whitespace-nowrap rounded-full px-3.5 py-2 text-[.92rem] font-normal no-underline hover:bg-panel ${isActive ? 'shadow-[inset_0_0_0_1.5px_currentColor]' : ''}`}>
-              Quiénes somos
-            </NavLink>
           </nav>
-          </div>
-        </div>
-        <div>
-          <div className="wrap flex items-center gap-x-5 gap-y-1 overflow-x-auto pb-2 pt-0.5 text-[.82rem] text-soft">
-            {EXTRAS.map((e) => (
-              <NavLink key={e.to} to={e.to}
-                className={({ isActive }) => `whitespace-nowrap no-underline hover:text-ink ${isActive ? 'font-medium text-ink' : ''}`}>
-                {e.label}
-              </NavLink>
-            ))}
-            <span className="ml-auto hidden whitespace-nowrap sm:inline">
-              Tel. y WhatsApp <a href={`tel:+34${CONTACTO.telefono.replace(/\s/g, '')}`} className="text-ink no-underline">{CONTACTO.telefono}</a>
-            </span>
-          </div>
         </div>
       </header>
 
-      {!SITE.reservasAbiertas && (
+      {(SITE.apertura || !SITE.reservasAbiertas) && (
         <div role="status" className={`${franja} border-b border-tinta/10 text-tinta`}>
           <p className="wrap mb-0 py-2 text-center text-[.82rem] leading-snug text-tinta">
             {SITE.apertura
-              ? <><strong className="font-medium">Abrimos en {SITE.apertura}.</strong> Mientras tanto, para resolver dudas o pedir información, llámanos o escríbenos por WhatsApp al{' '}</>
+              ? <><strong className="font-medium">Abrimos en {SITE.apertura}.</strong> {SITE.reservasAbiertas ? <>Ya puedes <Link to="/reservar" className="font-medium text-tinta underline">reservar tu cita</Link> o escribirnos por WhatsApp al{' '}</> : <>Mientras tanto, para resolver dudas o pedir información, llámanos o escríbenos por WhatsApp al{' '}</>}</>
               : <>Para pedir cita, llámanos o escríbenos por WhatsApp al{' '}</>}
             <a href={`tel:+34${CONTACTO.telefono.replace(/\s/g, '')}`} className="whitespace-nowrap font-medium text-tinta underline">{CONTACTO.telefono}</a>.
           </p>
@@ -135,6 +145,11 @@ export default function MainLayout() {
             <p className="mb-1"><a href={CONTACTO.mapa} target="_blank" rel="noreferrer" className="underline hover:text-ink">Cómo llegar</a></p>
             <p className="mb-1 first-letter:uppercase">{CONTACTO.horario}</p>
             <p className="mb-0">{CONTACTO.web}</p>
+            <ul aria-label="Redes sociales" className="m-0 mt-3 flex list-none gap-4 p-0">
+              {REDES.map((r) => (
+                <li key={r.nombre}><a href={r.url} target="_blank" rel="noreferrer" className="underline hover:text-ink">{r.nombre}</a></li>
+              ))}
+            </ul>
           </div>
         </div>
         <div className="wrap mt-8 flex flex-col gap-3 border-t border-line pt-4 text-[.78rem] text-soft md:flex-row md:items-start md:justify-between">

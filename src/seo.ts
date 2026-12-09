@@ -1,4 +1,4 @@
-import { EMPRESA, SITE } from './config'
+import { EMPRESA, REDES, SITE } from './config'
 import { AREAS, CONTACTO, ZONA } from './services/areas'
 import { FAQ_INICIO, faqServicio, type Faq } from './services/faq'
 import { ARTICULOS } from './content/articulos'
@@ -213,6 +213,7 @@ export const CENTRO_JSONLD = {
     ...ZONA.zaragoza.map((name) => ({ '@type': 'Place', name: `${name} (Zaragoza)` })),
     { '@type': 'City', name: 'Zaragoza' },
   ],
+  sameAs: REDES.map((r) => r.url),
   priceRange: '35 €–110 €',
   taxID: EMPRESA.cif ?? undefined,
 }

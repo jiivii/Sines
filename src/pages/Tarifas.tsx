@@ -56,7 +56,7 @@ export default function Tarifas() {
 
             {b.bonos.length > 0 && (
               <div className="mt-4 rounded-[18px] bg-panel p-4">
-                <span className="lab text-[.68rem]">Bonos</span>
+                <span className="lab text-[.75rem]">Bonos</span>
                 <ul className="m-0 mt-2 list-none space-y-2 p-0">
                   {b.bonos.map((t) => (
                     <li key={t.servicio} className="flex items-start justify-between gap-3">
@@ -107,7 +107,7 @@ export default function Tarifas() {
         <Link to="/quienes-somos" className="text-soft underline hover:text-ink">Quiénes somos</Link>
       </nav>
 
-      <p className="lab mb-0 mt-8 text-center text-[.68rem] text-soft">
+      <p className="lab mb-0 mt-8 text-center text-[.75rem] text-soft">
         Sinestesya.es · La Puebla de Alfindén · Zaragoza
       </p>
     </div>

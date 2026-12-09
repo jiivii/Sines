@@ -3,7 +3,7 @@ import AreaCard from '../components/AreaCard'
 import Wave from '../components/Wave'
 import FormasPortada from '../components/FormasPortada'
 import { AREAS, CONTACTO, ZONA, listaY, zonaTexto } from '../services/areas'
-import { SITE, whatsappLink } from '../config'
+import { RESENAS_GOOGLE, SITE, whatsappLink } from '../config'
 import { useWhatsApp } from '../hooks/useWhatsApp'
 import FaqList from '../components/Faq'
 import { FAQ_INICIO } from '../services/faq'
@@ -27,9 +27,9 @@ export default function Home() {
   return (
     <div className="wrap">
       <section className="pastel forma-a mt-6 grid items-center gap-10 bg-rosa p-[clamp(28px,5vw,60px)] text-tinta lg:grid-cols-[1.25fr_1fr]">
-        <div className="sy-subir">
+        <div>
         <span className="lab mb-4 block text-[#7A4B3E]">Sinestesya · Centro sanitario en La Puebla de Alfindén</span>
-        <h1 className="max-w-[20ch] text-[clamp(2rem,4.4vw,3.2rem)]">Psicología, logopedia, fisioterapia y nutrición en La Puebla de Alfindén</h1>
+        <h1 className="max-w-[20ch] text-[clamp(2rem,4.4vw,3.2rem)]">Psicología, logopedia, fisio y nutrición en La Puebla</h1>
         <p className="mt-4 font-serif text-[clamp(1.25rem,2.2vw,1.55rem)] italic text-[#7A4B3E]">Cuidado integral, en cada etapa de la vida.</p>
         <p className="text-[1.05rem] text-[#4A3F3A]">Un mismo equipo para niños, adultos y mayores. Cuéntanos qué te pasa y te orientamos sobre por dónde empezar.</p>
         <div className="mt-3 flex flex-wrap gap-3">
@@ -97,23 +97,24 @@ export default function Home() {
 
       <FaqList items={FAQ_INICIO} className="mt-20" />
 
-      <section id="contacto" className="forma-b mt-20 bg-panel p-[clamp(28px,5vw,56px)]">
+      <section id="contacto" className="forma-b mt-20 bg-tinta p-[clamp(28px,5vw,56px)] text-crema">
         <div className="grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-center">
           <div>
-            <span className="lab text-[#9A513D] dark:text-naranja">Contacto</span>
+            <span className="lab text-amarillo">Contacto</span>
             <h2 className="mt-2">Te esperamos en La Puebla de Alfindén</h2>
-            <p className="mb-2 text-soft">Elige cómo empezar: el resto del equipo se une cuando lo necesites.</p>
-            <p className="mb-2 text-[.92rem] text-soft">Cerca de ti: atendemos a La Puebla de Alfindén, {zonaTexto()}, y a los barrios de {listaY(ZONA.zaragoza)} (Zaragoza).</p>
-            <ul className="m-0 mt-4 list-none space-y-1.5 p-0 text-soft">
+            <p className="mb-2 text-crema/85">Elige cómo empezar: el resto del equipo se une cuando lo necesites.</p>
+            <p className="mb-2 text-[.92rem] text-crema/85">Cerca de ti: atendemos a La Puebla de Alfindén, {zonaTexto()}, y a los barrios de {listaY(ZONA.zaragoza)} (Zaragoza).</p>
+            <ul className="m-0 mt-4 list-none space-y-1.5 p-0 text-crema/85">
               <li>{CONTACTO.direccion.replace('\n', ' · ')} · <a href={CONTACTO.mapa} target="_blank" rel="noreferrer" className="underline">Cómo llegar</a></li>
               <li className="first-letter:uppercase">{CONTACTO.horario} · presencial y online</li>
               <li><a href={`mailto:${CONTACTO.email}`} className="underline">{CONTACTO.email}</a></li>
             </ul>
           </div>
           <div className="flex flex-col items-start gap-3 md:items-end">
-            <a href={`tel:+34${CONTACTO.telefono.replace(/\s/g, '')}`} className="font-serif text-[2.2rem] no-underline">{CONTACTO.telefono}</a>
-            {SITE.reservasAbiertas && <Link to="/reservar" className="btn">Reservar cita</Link>}
-            <a href={wa} target="_blank" rel="noreferrer" className={SITE.reservasAbiertas ? 'btn btn-alt' : 'btn'}>Escríbenos por WhatsApp</a>
+            <a href={`tel:+34${CONTACTO.telefono.replace(/\s/g, '')}`} className="font-serif text-[2.2rem] text-crema no-underline">{CONTACTO.telefono}</a>
+            {SITE.reservasAbiertas && <Link to="/reservar" className="btn btn-claro">Reservar cita</Link>}
+            <a href={wa} target="_blank" rel="noreferrer" className={SITE.reservasAbiertas ? 'btn btn-alt' : 'btn btn-claro'}>Escríbenos por WhatsApp</a>
+            {RESENAS_GOOGLE && <a href={RESENAS_GOOGLE} target="_blank" rel="noreferrer" className="text-[.92rem] underline">Ver reseñas en Google</a>}
           </div>
         </div>
       </section>
