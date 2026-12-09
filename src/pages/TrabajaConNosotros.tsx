@@ -26,7 +26,7 @@ const asunto = (puesto: string) => `Candidatura: ${puesto}`
 export const OFERTAS: Oferta[] = [
   {
     id: 'logopeda',
-    puesto: 'Logopeda colaborador/a (autónomo/a)',
+    puesto: 'Logopeda (media jornada)',
     resumen: `En Sinestesya abrimos${SITE.apertura ? ` en ${SITE.apertura}` : ''} un centro de salud integral donde psicología, fisioterapia, nutrición y logopedia trabajan juntas. Buscamos al o la logopeda que complete el equipo y que quiera construir el servicio desde el principio, con pacientes derivados por el propio centro.`,
     queHaras: [
       'Evaluar e intervenir en dificultades de lenguaje, habla y lectoescritura en infancia, y en estimulación temprana.',
@@ -35,8 +35,9 @@ export const OFERTAS: Oferta[] = [
       'Participar, si quieres, en charlas y talleres para colegios y familias.',
     ],
     queOfrecemos: [
-      'Colaboración como autónomo/a. Las condiciones económicas las hablamos contigo.',
-      'Varias tardes a la semana para empezar, con posibilidad de ampliar según crezca la agenda.',
+      'Contrato laboral o colaboración como autónomo/a, como prefieras.',
+      'Media jornada: unas 20 horas a la semana repartidas en 3 o 4 días, a convenir.',
+      'Salario por encima de convenio.',
       'Sala propia equipada, agenda, recepción y reservas gestionadas por el centro.',
       'Pacientes derivados desde el propio centro y difusión del servicio en la web: no tienes que captar tú.',
       'Un equipo pequeño y multidisciplinar en La Puebla de Alfindén, junto a Zaragoza.',
@@ -45,7 +46,7 @@ export const OFERTAS: Oferta[] = [
       'Grado en Logopedia (o diplomatura o título homologado).',
       'Colegiación en el Colegio Profesional de Logopedas de Aragón, o tramitarla antes de empezar.',
       'Certificado negativo del Registro Central de Delincuentes Sexuales (trabajarás con menores).',
-      'Alta como autónomo/a y seguro de responsabilidad civil profesional, o disposición a tenerlos al incorporarte.',
+      'Si eliges la colaboración: alta como autónomo/a y seguro de responsabilidad civil profesional, o disposición a tenerlos al incorporarte.',
       'Experiencia en logopedia infantil (prácticas incluidas).',
     ],
     seValora: [
@@ -76,7 +77,7 @@ export default function TrabajaConNosotros() {
       <section className="pastel forma-a mt-6 bg-[#DCE9EF] p-[clamp(28px,6vw,60px)] text-tinta">
         <span className="lab">Trabaja con nosotros</span>
         <h1 className="mb-3 mt-3">Únete a Sinestesya<span className="sr-only">:</span>{' '}<span className="mt-2 block text-[.42em] font-light italic leading-tight">profesionales de la salud en La Puebla de Alfindén</span></h1>
-        <p className="max-w-[62ch] text-[1.15rem]">Somos un equipo de psicología, fisioterapia, nutrición y logopedia que trabaja de forma coordinada, con niños, adultos y mayores. Colaboramos con profesionales autónomos que quieran crecer con nosotros.</p>
+        <p className="max-w-[62ch] text-[1.15rem]">Somos un equipo de psicología, fisioterapia, nutrición y logopedia que trabaja de forma coordinada, con niños, adultos y mayores. Buscamos profesionales que quieran crecer con nosotros, con contrato o como colaboradores autónomos.</p>
         {OFERTAS.length > 0 && (
           <a href={`#${OFERTAS[0].id}`} className="btn mt-2">Ver {OFERTAS.length === 1 ? 'la oferta abierta' : 'las ofertas abiertas'}</a>
         )}

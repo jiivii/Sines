@@ -88,7 +88,7 @@ SEO['/trabaja-con-nosotros'] = {
     ].map((b) => (typeof b === 'string' ? b : `<p><strong>${b[0]}</strong></p><ul>${(b[1] as string[]).map((x) => `<li>${x}</li>`).join('')}</ul>`)).join(''),
     datePosted: OFERTAS[0].publicada,
     validThrough: `${OFERTAS[0].hasta}T23:59`,
-    employmentType: 'CONTRACTOR',
+    employmentType: ['PART_TIME', 'CONTRACTOR'],
     directApply: true,
     url: `${SITE_URL}/trabaja-con-nosotros`,
     hiringOrganization: { '@type': 'Organization', name: MARCA, sameAs: `${SITE_URL}/`, logo: `${SITE_URL}/icon-512.png` },
