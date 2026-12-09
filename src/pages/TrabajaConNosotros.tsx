@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { CONTACTO } from '../services/areas'
-import { SITE, whatsappLink } from '../config'
+import { EMPRESA, SITE, whatsappLink } from '../config'
 
 /**
  * «Trabaja con nosotros». Cada puesto abierto es una entrada de OFERTAS.
@@ -111,6 +111,9 @@ export default function TrabajaConNosotros() {
         <h2 className="mt-0">¿No ves tu puesto?</h2>
         <p className="mb-0 max-w-[62ch] text-soft">
           Si eres profesional sanitario y te gustaría colaborar con Sinestesya, escríbenos a <a href={`mailto:${CONTACTO.email}?subject=${encodeURIComponent('Candidatura espontánea')}`} className="underline">{CONTACTO.email}</a>. Usaremos tu CV solo para los procesos de selección del centro.
+        </p>
+        <p className="mb-0 mt-4 max-w-[62ch] text-[.85rem] text-soft">
+          Responsable: {EMPRESA.razonSocial}. Finalidad: valorar tu candidatura. Base legal: tu solicitud. Conservamos tu CV hasta cerrar el proceso y como máximo tres meses, salvo que nos autorices a guardarlo hasta un año para futuras ofertas. No lo cedemos a terceros. Puedes ejercer tus derechos en {EMPRESA.email}. Más información en la <Link to="/privacidad" className="underline">política de privacidad</Link>. Por favor, no incluyas datos de salud ni fotografía si no son necesarios.
         </p>
       </section>
 

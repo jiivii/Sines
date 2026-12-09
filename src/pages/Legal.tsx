@@ -79,11 +79,15 @@ export function Privacidad() {
 
       <h2>1. Responsable del tratamiento</h2>
       <Titular />
+      <ul>
+        <li><strong className="font-medium">Delegado de Protección de Datos:</strong> {dato(EMPRESA.dpd)}</li>
+      </ul>
 
       <h2>2. Qué datos tratamos</h2>
       <ul>
         <li><strong className="font-medium">Contacto:</strong> nombre, teléfono, correo electrónico y el contenido de tu mensaje cuando nos llamas, escribes por WhatsApp o correo, o rellenas un formulario.</li>
         <li><strong className="font-medium">Cita:</strong> especialidad, día y hora, si la cita es para un adulto o para un menor y, en ese caso, su edad.</li>
+        <li><strong className="font-medium">Candidaturas:</strong> el currículum y los datos que nos envíes si quieres trabajar o colaborar con el centro.</li>
         <li><strong className="font-medium">Salud:</strong> la información que nos cuentes sobre el motivo de consulta y, si eres paciente, la que forme parte de tu historia clínica.</li>
       </ul>
       <p>Te pedimos que en los mensajes previos a la cita compartas solo lo imprescindible. Los detalles de salud se recogen en consulta.</p>
@@ -93,6 +97,7 @@ export function Privacidad() {
         <li><strong className="font-medium">Responder a tus consultas y gestionar citas:</strong> por tu solicitud y la aplicación de medidas precontractuales (art. 6.1.b RGPD) y por tu consentimiento (art. 6.1.a).</li>
         <li><strong className="font-medium">Prestar la asistencia sanitaria y llevar la historia clínica:</strong> por la relación asistencial y la obligación legal (arts. 6.1.b y 6.1.c RGPD), y para los datos de salud, por tratarse de asistencia sanitaria prestada por profesionales sujetos a secreto profesional (art. 9.2.h RGPD).</li>
         <li><strong className="font-medium">Avisarte de la apertura del centro u otras novedades:</strong> solo si das tu consentimiento expreso y por separado (art. 6.1.a RGPD). Puedes retirarlo en cualquier momento.</li>
+        <li><strong className="font-medium">Valorar tu candidatura si nos envías tu currículum:</strong> por tu solicitud y la aplicación de medidas precontractuales (art. 6.1.b RGPD). Si quieres que lo guardemos para futuras ofertas, te pediremos tu consentimiento (art. 6.1.a RGPD).</li>
         <li><strong className="font-medium">Cumplir obligaciones fiscales y contables:</strong> por obligación legal (art. 6.1.c RGPD).</li>
       </ul>
 
@@ -105,12 +110,13 @@ export function Privacidad() {
         <li>Historia clínica: el tiempo exigido por la Ley 41/2002 de autonomía del paciente (como mínimo, cinco años desde el alta de cada proceso asistencial) y la normativa sanitaria de Aragón.</li>
         <li>Datos de facturación: los plazos que fija la normativa fiscal y mercantil.</li>
         <li>Avisos y novedades: hasta que retires tu consentimiento.</li>
+        <li>Currículums: hasta cerrar el proceso de selección y, como máximo, tres meses después. Solo los conservamos más tiempo, hasta un año, si nos das tu consentimiento para tenerte en cuenta en futuras ofertas.</li>
       </ul>
 
       <h2>6. A quién se comunican</h2>
       <p>No vendemos ni cedemos tus datos. Solo se comunican a terceros cuando una ley lo exige (por ejemplo, a autoridades sanitarias o a la Agencia Tributaria) o con tu consentimiento.</p>
-      <p>Algunos proveedores tratan datos por cuenta nuestra, con contrato de encargo y las garantías que exige el RGPD: alojamiento web, base de datos, envío de correo y programa de gestión del centro. Algunos de ellos pueden tratar datos fuera del Espacio Económico Europeo; en ese caso lo hacen con garantías adecuadas, como las cláusulas contractuales tipo de la Comisión Europea o el Marco de Privacidad de Datos UE–EE. UU.</p>
-      <p>Si eliges escribirnos por WhatsApp, ese servicio lo presta Meta Platforms conforme a sus propias condiciones y política de privacidad.</p>
+      <p>Algunos proveedores tratan datos por cuenta nuestra, con contrato de encargo y las garantías que exige el RGPD: alojamiento web, base de datos, envío de correo, videollamada para las sesiones online y programa de gestión del centro. Los profesionales colaboradores del centro (psicología, logopedia, fisioterapia y nutrición) acceden a los datos de sus pacientes como encargados del tratamiento, con contrato y deber de secreto profesional. Algunos de ellos pueden tratar datos fuera del Espacio Económico Europeo; en ese caso lo hacen con garantías adecuadas, como las cláusulas contractuales tipo de la Comisión Europea o el Marco de Privacidad de Datos UE–EE. UU.</p>
+      <p>Si eliges escribirnos por WhatsApp, ese servicio lo presta Meta Platforms conforme a sus propias condiciones y política de privacidad. Por WhatsApp gestionamos citas y avisos; los informes y otros datos de salud te los entregamos en el centro o por un canal seguro.</p>
 
       <h2>7. Tus derechos</h2>
       <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, y retirar tu consentimiento en cualquier momento, escribiendo a <a href={`mailto:${EMPRESA.email}`}>{EMPRESA.email}</a> o en el centro. Te pediremos que acredites tu identidad.</p>
