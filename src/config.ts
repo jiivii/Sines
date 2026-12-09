@@ -33,10 +33,12 @@ export const EMPRESA = {
   domicilioSocial: 'C/ Fuertes, 1 Bis, 50171 La Puebla de Alfindén (Zaragoza)' as string | null,
   registroMercantil: null as string | null,
   autorizacionSanitaria: null as string | null,
+  /** Delegado de Protección de Datos (nombre o empresa y correo). Obligatorio en centros sanitarios (art. 34.1.l LOPDGDD). */
+  dpd: 'Soufia Anbar (dpd@sinestesya.es)' as string | null,
   email: 'hola@sinestesya.es',
   telefono: '602 533 313',
   /** Fecha de la última revisión de los textos legales. */
-  revisionLegal: 'noviembre de 2026',
+  revisionLegal: 'diciembre de 2026',
   /** Pon `true` cuando la asesoría haya validado los textos: quita el aviso de borrador. */
   legalRevisado: false,
 }
