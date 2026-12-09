@@ -8,6 +8,7 @@ import QuienesSomos from './pages/QuienesSomos'
 import Online from './pages/Online'
 import Programas from './pages/Programas'
 import Tarifas from './pages/Tarifas'
+import TrabajaConNosotros from './pages/TrabajaConNosotros'
 import { AvisoLegal, Cookies, Privacidad } from './pages/Legal'
 import { ArticuloPage, BlogIndex } from './pages/Blog'
 import ProblemaPage from './pages/Problema'
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="online" element={<Online />} />
         <Route path="programas" element={<Programas />} />
         <Route path="tarifas" element={<Tarifas />} />
+        <Route path="trabaja-con-nosotros" element={<TrabajaConNosotros />} />
         <Route path="aviso-legal" element={<AvisoLegal />} />
         <Route path="privacidad" element={<Privacidad />} />
         <Route path="cookies" element={<Cookies />} />

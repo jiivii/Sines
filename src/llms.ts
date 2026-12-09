@@ -36,5 +36,6 @@ ${pagina('/tarifas', `Tarifas ${TARIFARIO_ANIO}`)}
 ${pagina('/quienes-somos', 'Quiénes somos')}
 ${pagina('/online', 'Atención online')}
 ${pagina('/programas', 'Colegios y empresas')}
+${pagina('/trabaja-con-nosotros', 'Trabaja con nosotros')}
 `
 }
