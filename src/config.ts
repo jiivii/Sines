@@ -34,7 +34,7 @@ export const EMPRESA = {
   registroMercantil: null as string | null,
   autorizacionSanitaria: null as string | null,
   /** Delegado de Protección de Datos (nombre o empresa y correo). Obligatorio en centros sanitarios (art. 34.1.l LOPDGDD). */
-  dpd: null as string | null,
+  dpd: 'Soufia Anbar (dpd@sinestesya.es)' as string | null,
   email: 'hola@sinestesya.es',
   telefono: '602 533 313',
   /** Fecha de la última revisión de los textos legales. */
