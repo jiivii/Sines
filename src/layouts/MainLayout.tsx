@@ -18,7 +18,7 @@ const pill: Record<string, string> = { psicologia: 'bg-amarillo/40', logopedia: 
 const CLARO = { amarillo: 'bg-[#EDDFC1]', azul: 'bg-[#D8DEDF]', verde: 'bg-[#D3D9CD]', naranja: 'bg-[#EFD7CE]', ocre: 'bg-[#EEE1CA]' }
 const FRANJA: Record<string, string> = {
   psicologia: CLARO.amarillo, logopedia: CLARO.azul, fisioterapia: CLARO.verde, nutricion: CLARO.naranja,
-  online: CLARO.azul, programas: CLARO.naranja, tarifas: CLARO.ocre,
+  online: CLARO.azul, 'trabaja-con-nosotros': CLARO.azul, programas: CLARO.naranja, tarifas: CLARO.ocre,
 }
 
 const EXTRAS = [
@@ -124,6 +124,7 @@ export default function MainLayout() {
               {EXTRAS.map((e) => (
                 <li key={e.to}><Link to={e.to} className="no-underline hover:text-ink">{e.label}</Link></li>
               ))}
+              <li><Link to="/trabaja-con-nosotros" className="no-underline hover:text-ink">Trabaja con nosotros</Link></li>
             </ul>
           </div>
           <div>

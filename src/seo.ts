@@ -3,6 +3,7 @@ import { AREAS, CONTACTO, ZONA } from './services/areas'
 import { FAQ_INICIO, faqServicio, type Faq } from './services/faq'
 import { ARTICULOS } from './content/articulos'
 import { PROBLEMAS } from './content/problemas'
+import { OFERTAS } from './pages/TrabajaConNosotros'
 
 /** Dominio principal (sin barra final). Se usa en canonical, og:url y sitemap. */
 export const SITE_URL = 'https://www.sinestesya.es'
@@ -68,6 +69,41 @@ export const SEO: Record<string, Seo> = {
   '/aviso-legal': { title: `Aviso legal · ${MARCA}`, description: `Aviso legal y datos del titular del sitio web de ${MARCA}.` },
   '/privacidad': { title: `Política de privacidad · ${MARCA}`, description: `Cómo trata ${MARCA} tus datos personales y de salud, y cómo ejercer tus derechos.` },
   '/cookies': { title: `Política de cookies · ${MARCA}`, description: `Información sobre el uso de cookies en el sitio web de ${MARCA}.` },
+}
+
+SEO['/trabaja-con-nosotros'] = {
+  title: `Trabaja con nosotros · ${MARCA}, ${LUGAR}`,
+  description: OFERTAS.length
+    ? `Ofertas para profesionales sanitarios en ${MARCA}, ${LUGAR} (Zaragoza): ${OFERTAS.map((o) => o.puesto.toLowerCase()).join(', ')}. Envía tu CV a ${CONTACTO.email}.`
+    : `Colabora con ${MARCA}, centro de psicología, logopedia, fisioterapia y nutrición en ${LUGAR}. Envía tu CV a ${CONTACTO.email}.`,
+  // Una oferta por página para Google (Google for Jobs). Con varias, solo la primera lleva datos.
+  jsonld: OFERTAS[0] && {
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    title: OFERTAS[0].puesto,
+    description: [
+      `<p>${OFERTAS[0].resumen}</p>`,
+      ['Qué harás', OFERTAS[0].queHaras], ['Qué ofrecemos', OFERTAS[0].queOfrecemos],
+      ['Qué necesitas', OFERTAS[0].queNecesitas], ['Se valora', OFERTAS[0].seValora],
+    ].map((b) => (typeof b === 'string' ? b : `<p><strong>${b[0]}</strong></p><ul>${(b[1] as string[]).map((x) => `<li>${x}</li>`).join('')}</ul>`)).join(''),
+    datePosted: OFERTAS[0].publicada,
+    validThrough: `${OFERTAS[0].hasta}T23:59`,
+    employmentType: 'CONTRACTOR',
+    directApply: true,
+    url: `${SITE_URL}/trabaja-con-nosotros`,
+    hiringOrganization: { '@type': 'Organization', name: MARCA, sameAs: `${SITE_URL}/`, logo: `${SITE_URL}/icon-512.png` },
+    jobLocation: {
+      '@type': 'Place',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: CONTACTO.direccion.split('\n')[0],
+        postalCode: '50171',
+        addressLocality: LUGAR,
+        addressRegion: 'Zaragoza',
+        addressCountry: 'ES',
+      },
+    },
+  },
 }
 
 SEO['/blog'] = {
