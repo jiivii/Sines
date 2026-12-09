@@ -20,6 +20,19 @@ export const RESERVAS_API: string =
 
 export const WHATSAPP = 'https://wa.me/34602533313'
 
+/** Perfiles en redes. Salen en el pie y en los datos para Google (sameAs). */
+export const REDES = [
+  { nombre: 'Instagram', url: 'https://www.instagram.com/sinestesyalpda/' },
+  { nombre: 'Facebook', url: 'https://www.facebook.com/1451276648072389' },
+]
+
+/**
+ * Enlace a las reseñas del Perfil de Empresa de Google. Pon aquí el enlace de la ficha
+ * cuando esté verificada y el botón «Ver reseñas en Google» aparecerá en el bloque de contacto.
+ * No se copian opiniones en la web (publicidad sanitaria: sin testimonios de pacientes).
+ */
+export const RESENAS_GOOGLE: string | null = null
+
 /** Enlace de WhatsApp con un mensaje ya escrito. */
 export const whatsappLink = (texto: string) => `${WHATSAPP}?text=${encodeURIComponent(texto)}`
 
