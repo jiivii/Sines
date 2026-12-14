@@ -179,7 +179,7 @@ export const PROBLEMAS: Problema[] = [
       { q: '¿Hace falta que la persona quiera venir?', a: 'Ayuda mucho, pero es frecuente que al principio no vea el problema. Si eres familiar, puedes consultarnos tú primero y te orientamos sobre cómo abordarlo.' },
       { q: '¿Por qué psicología y nutrición a la vez?', a: 'Porque un TCA no es solo un problema de comida ni solo emocional. Trabajar ambas partes de forma coordinada da mejores resultados.' },
     ],
-    revisado: false,
+    revisado: true,
   },
 ]
 
