@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import FaqList from '../components/Faq'
 import { getProblema, PROBLEMAS } from '../content/problemas'
-import { SITE } from '../config'
+import { SITE, whatsappLink } from '../config'
 import { useWhatsApp } from '../hooks/useWhatsApp'
 import { CONTACTO, getArea, listaY, PASTEL } from '../services/areas'
 import { getTarifas } from '../services/tarifas'
@@ -29,7 +29,9 @@ export default function ProblemaPage() {
           <h1 className="mb-4 mt-3.5 max-w-[22ch]">{p.titulo}{' '}<span className="mt-2 block text-[.42em] font-light italic leading-tight">en La Puebla de Alfindén</span></h1>
           <p className="text-[1.1rem]">{p.intro}</p>
           <div className="mt-2 flex flex-wrap gap-3">
-            {SITE.reservasAbiertas && <Link to={`/reservar?area=${p.area}`} className="btn">Reservar cita</Link>}
+            {p.area === 'logopedia' && !SITE.logopediaReservable
+              ? <a href={whatsappLink('LOGOPEDIA')} target="_blank" rel="noreferrer" className="btn">Escribe LOGOPEDIA y te avisamos</a>
+              : SITE.reservasAbiertas && <Link to={`/reservar?area=${p.area}`} className="btn">Reservar cita</Link>}
             <a href={wa} target="_blank" rel="noreferrer" className={SITE.reservasAbiertas ? 'btn btn-alt' : 'btn'}>Consultar por WhatsApp</a>
             <a href={tel} className="btn btn-alt">Llamar al {CONTACTO.telefono}</a>
           </div>

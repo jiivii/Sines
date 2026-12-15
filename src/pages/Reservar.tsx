@@ -74,6 +74,9 @@ export default function Reservar() {
 
   async function enviar() {
     if (!slug || !paciente || !servicioId || !fecha || !hora) return
+    if (slug === 'logopedia' && !SITE.logopediaReservable) return setErr('Logopedia todavía no se puede reservar. Escribe LOGOPEDIA por WhatsApp y te avisamos.')
+    if (modalidad === 'online' && fecha < SITE.onlineDesde) return setErr('Las citas online empiezan el 1 de febrero de 2027.')
+    if (modalidad === 'presencial' && (!SITE.presencialPermitida || fecha < SITE.presencialDesde)) return setErr('Las citas presenciales empiezan el 12 de febrero de 2027, si Sanidad lo permite.')
     if (paciente === 'nino' && !d.edad) return setErr('Indica la edad del niño o niña.')
     if (d.nombre.trim().length < 3) return setErr('Escribe tu nombre y apellidos.')
     if (d.telefono.replace(/\D/g, '').length < 9) return setErr('Revisa el teléfono: faltan dígitos.')
@@ -165,9 +168,9 @@ export default function Reservar() {
           {step === 2 && <><h2>Elige tu hueco preferido</h2>
             {cargandoDias && dias.length === 0 && <p className="mt-3.5 text-soft">Buscando huecos libres…</p>}
             {!cargandoDias && dias.length === 0 && !err && <p className="mt-3.5 text-soft">No quedan huecos libres en estas fechas. Llámanos al {CONTACTO.telefono} y lo buscamos contigo.</p>}
-            <div className="mt-3.5 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-2.5">{dias.map((x) => chip(fecha === x.date, () => { setFecha(x.date); setHora(undefined) }, fmtFecha(x.date), '', !x.slots.some((h) => h.free) || (modalidad === 'presencial' && x.date < SITE.presencialDesde)))}</div>
+            <div className="mt-3.5 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-2.5">{dias.map((x) => chip(fecha === x.date, () => { setFecha(x.date); setHora(undefined) }, fmtFecha(x.date), '', !x.slots.some((h) => h.free) || x.date < (modalidad === 'presencial' ? SITE.presencialDesde : SITE.onlineDesde)))}</div>
             {hayMas && <p className="mb-0 mt-3"><button type="button" className="underline" disabled={cargandoDias} onClick={() => servicioId && void cargarDias(servicioId, desdeSiguiente)}>{cargandoDias ? 'Cargando…' : 'Ver más fechas'}</button></p>}
-            {diaElegido && <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(88px,1fr))] gap-2.5">{diaElegido.slots.map((h) => chip(hora === h.time, () => { setHora(h.time); setErr(''); setStep(5) }, h.time, 'text-center', !h.free))}</div>}
+            {diaElegido && <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(88px,1fr))] gap-2.5">{diaElegido.slots.map((h) => chip(hora === h.time, () => { setHora(h.time); setErr(''); setStep(3) }, h.time, 'text-center', !h.free))}</div>}
             {servicio && <p className="mb-0 mt-3 text-[.85rem] text-soft">La sesión dura {servicio.duration} minutos.</p>}</>}
 
           {step === 3 && <form onSubmit={(e) => { e.preventDefault(); void enviar() }} noValidate>
