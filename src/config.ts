@@ -18,7 +18,13 @@ export const SITE = {
   presencialPermitida: false,
   /** Mientras no haya logopeda no se ofrece cita de logopedia: solo aviso por WhatsApp. */
   logopediaReservable: false,
+  /** Especialidades que solo se atienden en el centro: no se reservan hasta que abra la atención presencial. */
+  soloPresencial: ['fisioterapia'] as string[],
 }
+
+/** ¿Se puede reservar ya esta especialidad en la web? */
+export const sePuedeReservar = (area: string) =>
+  area === 'logopedia' ? SITE.logopediaReservable : !SITE.soloPresencial.includes(area) || SITE.presencialPermitida
 
 /** Función de Órbita que da los huecos y recibe las solicitudes (Supabase). */
 export const RESERVAS_API: string =
