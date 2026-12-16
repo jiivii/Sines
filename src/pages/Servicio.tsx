@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import AreaCard from '../components/AreaCard'
 import GraficoArea from '../components/GraficoArea'
 import { AREAS, CONTACTO, ZONA, getArea, PASTEL, TINTA } from '../services/areas'
-import { SITE, whatsappLink } from '../config'
+import { sePuedeReservar, SITE, whatsappLink } from '../config'
 import { useWhatsApp } from '../hooks/useWhatsApp'
 import { getTarifas } from '../services/tarifas'
 import FaqList from '../components/Faq'
@@ -17,7 +17,7 @@ export default function Servicio() {
   const area = getArea(useParams().slug)
   if (!area) return <NotFound />
   const tarifas = getTarifas(area.slug)
-  const sinCita = area.slug === 'logopedia' && !SITE.logopediaReservable
+  const sinCita = !sePuedeReservar(area.slug)
   const primera = tarifas?.tarifas[0]
 
   const list = (items: string[]) => (
@@ -37,7 +37,7 @@ export default function Servicio() {
             <p className="text-[1.15rem]">{area.intro}</p>
             <p className={`mt-1 font-serif text-[1.35rem] italic ${TINTA[area.slug]}`}>{area.claim}</p>
             {sinCita ? (
-              <a href={whatsappLink('LOGOPEDIA')} target="_blank" rel="noreferrer" className="btn mt-3">Escribe LOGOPEDIA y te avisamos</a>
+              <a href={whatsappLink(area.slug.toUpperCase())} target="_blank" rel="noreferrer" className="btn mt-3">Muy pronto: te avisamos por WhatsApp</a>
             ) : SITE.reservasAbiertas ? (
               <Link to={`/reservar?area=${area.slug}`} className="btn mt-3">Reservar en {area.nombre}</Link>
             ) : (
@@ -128,7 +128,7 @@ export default function Servicio() {
           <p className="mx-auto mb-3 max-w-[34ch] font-serif text-3xl">{area.ctaTitulo}</p>
           <p className="mx-auto mb-5 max-w-[52ch] text-soft">{area.ctaTexto}</p>
           {sinCita ? (
-            <a href={whatsappLink('LOGOPEDIA')} target="_blank" rel="noreferrer" className="btn">Escribe LOGOPEDIA y te avisamos</a>
+            <a href={whatsappLink(area.slug.toUpperCase())} target="_blank" rel="noreferrer" className="btn">Muy pronto: te avisamos por WhatsApp</a>
           ) : SITE.reservasAbiertas ? (
             <Link to={`/reservar?area=${area.slug}`} className="btn">Reservar cita</Link>
           ) : (
