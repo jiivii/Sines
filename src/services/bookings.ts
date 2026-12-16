@@ -4,7 +4,7 @@
  * fecha de inicio, horario, duración de cada sesión y citas ya ocupadas.
  */
 import { RESERVAS_API } from '../config'
-import type { AreaSlug, ReservaInput } from '../types'
+import type { AreaSlug, Modalidad, ReservaInput } from '../types'
 
 export interface ServicioWeb { id: string; area: AreaSlug; name: string; duration: number; price: number; description: string | null }
 export interface Hueco { time: string; free: boolean }
@@ -34,8 +34,8 @@ async function api<T>(url: string, init?: RequestInit): Promise<T> {
 
 export const getCatalogo = () => api<Catalogo>(`${RESERVAS_API}?servicios=1`)
 
-export const getDisponibilidad = (servicio: string, desde?: string) =>
-  api<Disponibilidad>(`${RESERVAS_API}?servicio=${encodeURIComponent(servicio)}${desde ? `&desde=${desde}` : ''}`)
+export const getDisponibilidad = (servicio: string, desde?: string, modalidad: Modalidad = 'online') =>
+  api<Disponibilidad>(`${RESERVAS_API}?servicio=${encodeURIComponent(servicio)}&modalidad=${modalidad}${desde ? `&desde=${desde}` : ''}`)
 
 export const crearReserva = async (data: ReservaInput) => {
   const j = await api<{ ok?: boolean; id?: string; error?: string }>(RESERVAS_API, {

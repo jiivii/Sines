@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import AreaCard from '../components/AreaCard'
 import GraficoArea from '../components/GraficoArea'
 import { AREAS, CONTACTO, ZONA, getArea, PASTEL, TINTA } from '../services/areas'
-import { SITE } from '../config'
+import { SITE, whatsappLink } from '../config'
 import { useWhatsApp } from '../hooks/useWhatsApp'
 import { getTarifas } from '../services/tarifas'
 import FaqList from '../components/Faq'
@@ -17,6 +17,7 @@ export default function Servicio() {
   const area = getArea(useParams().slug)
   if (!area) return <NotFound />
   const tarifas = getTarifas(area.slug)
+  const sinCita = area.slug === 'logopedia' && !SITE.logopediaReservable
   const primera = tarifas?.tarifas[0]
 
   const list = (items: string[]) => (
@@ -35,7 +36,9 @@ export default function Servicio() {
             <h1 className="mb-4 mt-3.5">{area.nombre}{' '}<span className="mt-2 block text-[.42em] font-light italic leading-tight">en La Puebla de Alfindén</span></h1>
             <p className="text-[1.15rem]">{area.intro}</p>
             <p className={`mt-1 font-serif text-[1.35rem] italic ${TINTA[area.slug]}`}>{area.claim}</p>
-            {SITE.reservasAbiertas ? (
+            {sinCita ? (
+              <a href={whatsappLink('LOGOPEDIA')} target="_blank" rel="noreferrer" className="btn mt-3">Escribe LOGOPEDIA y te avisamos</a>
+            ) : SITE.reservasAbiertas ? (
               <Link to={`/reservar?area=${area.slug}`} className="btn mt-3">Reservar en {area.nombre}</Link>
             ) : (
               <a href={wa} target="_blank" rel="noreferrer" className="btn mt-3">Contactar por WhatsApp</a>
@@ -124,7 +127,9 @@ export default function Servicio() {
         <section className={`${area.soft} forma-b mt-20 p-[clamp(28px,5vw,52px)] text-center`}>
           <p className="mx-auto mb-3 max-w-[34ch] font-serif text-3xl">{area.ctaTitulo}</p>
           <p className="mx-auto mb-5 max-w-[52ch] text-soft">{area.ctaTexto}</p>
-          {SITE.reservasAbiertas ? (
+          {sinCita ? (
+            <a href={whatsappLink('LOGOPEDIA')} target="_blank" rel="noreferrer" className="btn">Escribe LOGOPEDIA y te avisamos</a>
+          ) : SITE.reservasAbiertas ? (
             <Link to={`/reservar?area=${area.slug}`} className="btn">Reservar cita</Link>
           ) : (
             <a href={wa} target="_blank" rel="noreferrer" className="btn">Hablar con el equipo</a>

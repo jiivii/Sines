@@ -12,6 +12,12 @@ export const SITE = {
   reservasAbiertas: true,
   /** Cuándo abre el centro. Se muestra en el aviso superior, en la página de cita y en las preguntas frecuentes. Pon `null` cuando ya esté abierto. */
   apertura: 'febrero de 2027' as string | null,
+  /** Online desde el 1 de febrero de 2027. Presencial solo desde el 12 y si Sanidad lo permite: poner true entonces. */
+  onlineDesde: '2027-02-01',
+  presencialDesde: '2027-02-12',
+  presencialPermitida: false,
+  /** Mientras no haya logopeda no se ofrece cita de logopedia: solo aviso por WhatsApp. */
+  logopediaReservable: false,
 }
 
 /** Función de Órbita que da los huecos y recibe las solicitudes (Supabase). */

@@ -62,7 +62,9 @@ export function ArticuloPage() {
           <p className="mx-auto mb-3 max-w-[30ch] font-serif text-[clamp(1.5rem,3vw,2rem)] font-light italic">¿Tienes dudas sobre tu caso?</p>
           <p className="mx-auto mb-5 text-soft">Cuéntanos qué te preocupa y te orientamos sin compromiso.</p>
           <div className="flex flex-wrap justify-center gap-3">
-            {SITE.reservasAbiertas && <Link to={`/reservar?area=${a.area}`} className="btn">Reservar cita</Link>}
+            {a.area === 'logopedia' && !SITE.logopediaReservable
+              ? <a href={whatsappLink('LOGOPEDIA')} target="_blank" rel="noreferrer" className="btn">Escribe LOGOPEDIA y te avisamos</a>
+              : SITE.reservasAbiertas && <Link to={`/reservar?area=${a.area}`} className="btn">Reservar cita</Link>}
             <a href={wa} target="_blank" rel="noreferrer" className={SITE.reservasAbiertas ? 'btn btn-alt' : 'btn'}>Escribir por WhatsApp</a>
             <a href={`tel:+34${CONTACTO.telefono.replace(/\s/g, '')}`} className="btn btn-alt">Llamar al {CONTACTO.telefono}</a>
           </div>
